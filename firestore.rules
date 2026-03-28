@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function onlyUserProfileFields() {
+      return request.resource.data.keys().hasOnly([
+        'uid',
+        'email',
+        'displayName',
+        'photoURL',
+        'providerId',
+        'createdAt',
+        'lastLoginAt',
+        'lastLoginSource',
+        'signInCount',
+        'blocked',
+        'blockedAt',
+        'blockedBy',
+        'blockReason'
+      ]);
+    }
+
+    function onlyUserDataFields() {
+      return request.resource.data.keys().hasOnly([
+        'uid',
+        'email',
+        'playlists',
+        'likedIds',
+        'updatedAt',
+        'deletedTracks'
+      ]);
+    }
+
+    function onlyAdminFields() {
+      return request.resource.data.keys().hasOnly([
+        'role',
+        'email',
+        'displayName',
+        'createdAt'
+      ]);
+    }
+
+    function onlyEventFields() {
+      return request.resource.data.keys().hasOnly([
+        'uid',
+        'email',
+        'type',
+        'source',
+        'createdAt',
+        'adminUid',
+        'adminEmail',
+        'track',
+        'playlist',
+        'reason',
+        'meta'
+      ]);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && onlyUserProfileFields();
+
+      allow update: if (
+          isOwner(userId) &&
+          request.resource.data.uid == userId &&
+          onlyUserProfileFields()
+        ) || (
+          isAdmin() &&
+          request.resource.data.uid == userId &&
+          onlyUserProfileFields()
+        );
+
+      allow delete: if false;
+    }
+
+    match /userData/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow create, update: if (
+          isOwner(userId) &&
+          request.resource.data.uid == userId &&
+          onlyUserDataFields()
+        ) || (
+          isAdmin() &&
+          request.resource.data.uid == userId &&
+          onlyUserDataFields()
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create, update: if isAdmin() && onlyAdminFields();
+      allow delete: if isAdmin();
+    }
+
+    match /userEvents/{eventId} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

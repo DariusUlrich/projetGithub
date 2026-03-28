@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DariusMusic — Admin Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Cpath d='M18 42V22h6l8 10 8-10h6v20h-6V31l-8 9-8-9v11z' fill='%231db954'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bk:#060608;--s1:#0f0f14;--s2:#14141a;--s3:#1c1c24;--s4:#23232d;
+  --ln:rgba(255,255,255,.06);--ln2:rgba(255,255,255,.11);
+  --tx:#eeeef0;--t2:#9090a0;--t3:#50505e;
+  --gn:#22d55a;--gn2:#1aac48;--gdm:rgba(34,213,90,.10);
+  --rd:#ff4f72;--rdm:rgba(255,79,114,.10);
+  --bl:#4da6ff;--bdm:rgba(77,166,255,.10);
+  --am:#ffb84d;--adm:rgba(255,184,77,.10);
+  --pp:#a78bfa;--pdm:rgba(167,139,250,.10);
+  --sw:256px;--hh:58px;--r:10px;--rl:16px;--rx:20px;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Bricolage Grotesque',sans-serif;
+  --tr:all .15s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{font-family:var(--disp);background:var(--bk);color:var(--tx);font-size:13.5px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;color:inherit;font:inherit}
+input,select,textarea{font:inherit;color:var(--tx)}
+img{display:block;object-fit:cover}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.4}
+.amb{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(120px);animation:drift 18s ease-in-out infinite alternate}
+.a1{width:600px;height:400px;top:-80px;left:-80px;background:radial-gradient(ellipse,rgba(34,213,90,.06),transparent 70%)}
+.a2{width:500px;height:500px;top:30%;right:-120px;background:radial-gradient(ellipse,rgba(77,166,255,.05),transparent 70%);animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,18px) scale(1.05)}}
+.shell{display:flex;min-height:100vh;position:relative;z-index:1}
+.sb{width:var(--sw);flex-shrink:0;background:var(--s1);border-right:1px solid var(--ln);position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:100}
+.sb-top{padding:20px 16px 14px;border-bottom:1px solid var(--ln)}
+.logo-r{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.lmark{width:36px;height:36px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--gn),var(--gn2));display:flex;align-items:center;justify-content:center;font-size:.88rem;color:#000;font-weight:800;box-shadow:0 0 0 1px rgba(34,213,90,.3),0 6px 20px rgba(34,213,90,.2);overflow:hidden;position:relative}
+.lmark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent)}
+.ltxt{font-size:.92rem;font-weight:700;letter-spacing:-.02em}
+.lsub{font-size:.68rem;color:var(--t3);font-family:var(--mono)}
+.acard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--r);background:var(--s3);border:1px solid var(--ln)}
+.aava{width:32px;height:32px;border-radius:50%;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--gn),var(--gn2));display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#000;box-shadow:0 0 0 2px rgba(34,213,90,.2)}
+.aava img{width:100%;height:100%;object-fit:cover}
+.an{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar{font-size:.68rem;color:var(--gn);font-family:var(--mono)}
+.aout{color:var(--t3);padding:3px;border-radius:5px;transition:var(--tr)}
+.aout:hover{color:var(--rd);background:var(--rdm)}
+nav.nav{flex:1;overflow-y:auto;padding:8px}
+.nsect{font-size:.63rem;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;padding:11px 8px 5px}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r);color:var(--t2);font-size:.83rem;font-weight:500;cursor:pointer;transition:var(--tr);margin-bottom:1px}
+.ni i{width:15px;text-align:center;font-size:.8rem;opacity:.8}
+.ni:hover{color:var(--tx);background:var(--s3)}
+.ni.active{color:var(--tx);background:linear-gradient(90deg,rgba(34,213,90,.12),rgba(34,213,90,.04));border-left:2px solid var(--gn);padding-left:8px}
+.ni.active i{opacity:1;color:var(--gn)}
+.nbadge{margin-left:auto;padding:1px 6px;border-radius:99px;font-size:.62rem;font-weight:700;font-family:var(--mono);background:rgba(255,255,255,.07);color:var(--t2)}
+.sb-foot{padding:10px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:5px}
+.sfbtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:var(--r);font-size:.78rem;font-weight:600;transition:var(--tr)}
+.sfbtn.out{border:1px solid var(--ln2);color:var(--t2)}.sfbtn.out:hover{background:var(--s3);color:var(--tx)}
+.sfbtn.go{border:1px solid rgba(34,213,90,.3);color:var(--gn)}.sfbtn.go:hover{background:var(--gdm)}
+.main{margin-left:var(--sw);flex:1;min-width:0;display:flex;flex-direction:column}
+.hdr{height:var(--hh);padding:0 26px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,6,8,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:50;flex-shrink:0}
+.bc{display:flex;align-items:center;gap:5px;font-size:.73rem;color:var(--t3);font-family:var(--mono)}
+.bc span{color:var(--t2)}.bc i{font-size:.58rem}
+.live-b{display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--gdm);border:1px solid rgba(34,213,90,.2)}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--gn);box-shadow:0 0 5px var(--gn);animation:lp 2s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.3}}
+.ltxt2{font-size:.68rem;color:var(--gn);font-family:var(--mono)}
+.hr{display:flex;align-items:center;gap:7px}
+.hb{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--r);font-size:.76rem;font-weight:600;transition:var(--tr)}
+.hb.gh{border:1px solid var(--ln2);color:var(--t2)}.hb.gh:hover{background:var(--s3);color:var(--tx)}
+.sync-t{font-size:.7rem;color:var(--t3);font-family:var(--mono)}
+.pages{flex:1;overflow-y:auto}
+.page{display:none;padding:22px 26px 44px;animation:fadeUp .3s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.ptitle{font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
+.psub{font-size:.75rem;color:var(--t3);font-family:var(--mono);margin-top:3px}
+.pact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.kc{padding:16px 18px;background:var(--s1);border:1px solid var(--ln);border-radius:var(--rl);position:relative;overflow:hidden;transition:var(--tr)}
+.kc::before{content:'';position:absolute;top:0;right:0;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,var(--kc,rgba(34,213,90,.12)),transparent 70%);transform:translate(30%,-30%)}
+.kc:hover{border-color:var(--ln2);transform:translateY(-1px)}
+.kc-r{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.kc-l{font-size:.7rem;color:var(--t2);font-family:var(--mono)}
+.kc-i{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);font-size:.78rem;color:var(--ki,var(--t2))}
+.kc-v{font-size:2rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:3px}
+.kc-s{font-size:.7rem;color:var(--t3)}
+.kbar{margin-top:10px;height:2px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.kfill{height:100%;border-radius:99px;background:var(--kfill,var(--gn));width:0%;transition:width 1s ease .2s}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--rl);overflow:hidden}
+.card.pad{padding:18px}
+.card-hd{padding:14px 18px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-title{font-size:.88rem;font-weight:700;letter-spacing:-.01em}
+.card-sub{font-size:.7rem;color:var(--t3);font-family:var(--mono);margin-top:2px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.g-main{display:grid;grid-template-columns:1fr 290px;gap:14px}
+.tbl-w{overflow:auto;max-height:460px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead th{padding:10px 14px;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);font-weight:600;font-family:var(--mono);border-bottom:1px solid var(--ln);background:var(--s2);text-align:left;position:sticky;top:0;z-index:1}
+tbody td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.035);vertical-align:middle}
+tbody tr{transition:var(--tr);cursor:pointer}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.blocked td{opacity:.4}
+.uc{display:flex;align-items:center;gap:9px;min-width:180px}
+.av{width:32px;height:32px;border-radius:50%;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg,var(--gn),var(--gn2));display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#000}
+.av img{width:100%;height:100%;object-fit:cover}
+.un{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.ue{font-size:.7rem;color:var(--t3);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin-top:1px}
+.bd{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;font-size:.67rem;font-weight:700;font-family:var(--mono);white-space:nowrap}
+.bd.g{background:rgba(34,213,90,.12);color:#6ee89a;border:1px solid rgba(34,213,90,.2)}
+.bd.b{background:rgba(77,166,255,.12);color:#93c5fd;border:1px solid rgba(77,166,255,.2)}
+.bd.r{background:rgba(255,79,114,.12);color:#ffa0b0;border:1px solid rgba(255,79,114,.2)}
+.bd.gr{background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--ln)}
+.bd.a{background:rgba(255,184,77,.12);color:#ffd28a;border:1px solid rgba(255,184,77,.2)}
+.bd.p{background:rgba(167,139,250,.12);color:#d4c6ff;border:1px solid rgba(167,139,250,.2)}
+.mono{font-family:var(--mono);font-size:.76rem;color:var(--t2)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;max-width:160px}
+.chip{padding:2px 6px;border-radius:5px;background:var(--s4);border:1px solid var(--ln);font-size:.65rem;color:var(--t2);font-family:var(--mono)}
+.abtns{display:flex;gap:4px;white-space:nowrap}
+.ab{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:.68rem;font-weight:600;transition:var(--tr);font-family:var(--mono)}
+.ab.v{border:1px solid var(--ln2);color:var(--t2)}.ab.v:hover{background:var(--s3);color:var(--tx)}
+.ab.bl{border:1px solid rgba(255,184,77,.2);color:var(--am)}.ab.bl:hover{background:var(--adm)}
+.ab.dl{border:1px solid rgba(255,79,114,.2);color:var(--rd)}.ab.dl:hover{background:var(--rdm)}
+.sbox{padding:48px 20px;text-align:center;color:var(--t3);font-family:var(--mono);font-size:.78rem}
+.sbox i{display:block;font-size:1.8rem;margin-bottom:10px;opacity:.2}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.08);border-top-color:var(--gn);animation:sp .6s linear infinite;display:inline-block;vertical-align:middle;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lrows{display:flex;flex-direction:column;gap:5px}
+.lr{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:var(--r);background:var(--s3);border:1px solid var(--ln);transition:var(--tr)}
+.lr:hover{border-color:var(--ln2)}
+.lr h4{font-size:.8rem;font-weight:600}
+.lr p{font-size:.68rem;color:var(--t3);font-family:var(--mono);margin-top:1px}
+.lr-v{font-size:.8rem;font-weight:700;color:var(--t2);white-space:nowrap}
+.rk{font-family:var(--mono);font-size:.63rem;color:var(--t3);margin-right:4px}
+.ir{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.03);transition:var(--tr)}
+.ir:last-child{border-bottom:none}
+.ir:hover{background:rgba(255,255,255,.015)}
+.il{font-size:.74rem;color:var(--t3);font-family:var(--mono)}
+.iv{font-size:.78rem;font-weight:600}
+.cw{position:relative;height:170px}
+.cw canvas{max-height:170px}
+.ms{padding:13px 15px;border-radius:var(--r);background:var(--s2);border:1px solid var(--ln);transition:var(--tr)}
+.ms:hover{border-color:var(--ln2)}
+.ms-l{font-size:.68rem;color:var(--t3);font-family:var(--mono)}
+.ms-v{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;margin-top:5px}
+.sysr{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:var(--r);background:var(--s3);border:1px solid var(--ln);margin-bottom:5px}
+.sysl{display:flex;align-items:center;gap:7px}
+.syd{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.syd.ok{background:var(--gn);box-shadow:0 0 4px var(--gn)}
+.syd.warn{background:var(--am);box-shadow:0 0 4px var(--am)}
+.syd.err{background:var(--rd);box-shadow:0 0 4px var(--rd)}
+.adrow{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--r);background:var(--s3);border:1px solid var(--ln);margin-bottom:5px;transition:var(--tr)}
+.adrow:hover{border-color:var(--ln2)}
+.pli{border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;margin-bottom:6px}
+.plih{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--s2);cursor:pointer;transition:var(--tr)}
+.plih:hover{background:var(--s3)}
+.plt{display:none;border-top:1px solid var(--ln)}
+.pltr{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.03)}
+.pltr:last-child{border-bottom:none}
+.pltn{font-family:var(--mono);font-size:.65rem;color:var(--t3);width:16px;flex-shrink:0}
+.plta{width:26px;height:26px;border-radius:4px;overflow:hidden;flex-shrink:0;background:var(--s4);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--t3)}
+.plta img{width:100%;height:100%;object-fit:cover}
+.de{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:var(--r);background:var(--s2);border:1px solid var(--ln);margin-bottom:5px;transition:var(--tr)}
+.de:hover{border-color:rgba(255,79,114,.2)}
+.dei{width:30px;height:30px;border-radius:7px;background:var(--rdm);border:1px solid rgba(255,79,114,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--rd);font-size:.7rem}
+.det{font-size:.8rem;font-weight:600}
+.dem{font-size:.68rem;color:var(--t3);font-family:var(--mono);margin-top:1px}
+.def{font-size:.68rem;color:var(--am);margin-top:2px}
+.notice{margin:14px;padding:11px 13px;border-radius:var(--r);background:rgba(255,184,77,.07);border:1px solid rgba(255,184,77,.2);color:#ffdca3;font-size:.76rem;font-family:var(--mono);line-height:1.5}
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s}
+.dov.open{opacity:1;pointer-events:all}
+.dr{position:fixed;top:0;right:0;bottom:0;width:500px;background:var(--s1);border-left:1px solid var(--ln);z-index:201;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.dr.open{transform:translateX(0)}
+.dr-hd{padding:18px 20px;border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dr-title{font-size:.96rem;font-weight:700}
+.dr-cls{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--t2);transition:var(--tr)}
+.dr-cls:hover{background:var(--s3);color:var(--tx)}
+.dr-body{overflow-y:auto;flex:1;padding:18px 20px}
+.dtabs{display:flex;gap:3px;margin-bottom:16px;background:var(--s2);border-radius:var(--r);padding:3px}
+.dta{flex:1;padding:6px;border-radius:7px;font-size:.75rem;font-weight:600;text-align:center;cursor:pointer;transition:var(--tr);color:var(--t2)}
+.dta.active{background:var(--s4);color:var(--tx)}
+.tp{display:none}.tp.active{display:block}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.dst{padding:9px 11px;background:var(--s2);border:1px solid var(--ln);border-radius:var(--r);text-align:center}
+.dst-l{font-size:.65rem;color:var(--t3);font-family:var(--mono)}
+.dst-v{font-size:1.1rem;font-weight:800;margin-top:3px}
+.dz{background:rgba(255,79,114,.05);border:1px solid rgba(255,79,114,.15);border-radius:var(--rl);padding:14px;margin-top:14px}
+.dz-t{font-size:.8rem;font-weight:700;color:var(--rd);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.dzbtn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;border-radius:var(--r);font-size:.8rem;font-weight:600;transition:var(--tr);margin-bottom:6px;text-align:left}
+.dzbtn:last-child{margin-bottom:0}
+.dzbtn.blk{border:1px solid rgba(255,184,77,.2);color:var(--am)}.dzbtn.blk:hover{background:var(--adm)}
+.dzbtn.del{border:1px solid rgba(255,79,114,.2);color:var(--rd)}.dzbtn.del:hover{background:var(--rdm)}
+.dz-d{font-size:.7rem;color:var(--t3);font-family:var(--mono);margin-top:2px}
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:400;display:none;align-items:center;justify-content:center}
+.mov.open{display:flex}
+.mo{background:var(--s2);border:1px solid var(--ln);border-radius:var(--rx);padding:26px;width:min(380px,90vw);box-shadow:0 32px 80px rgba(0,0,0,.8)}
+.mo h3{font-size:1rem;font-weight:700;margin-bottom:7px}
+.mo p{font-size:.82rem;color:var(--t2);line-height:1.55;margin-bottom:18px}
+.mob{display:flex;gap:7px;justify-content:flex-end}
+.mb{padding:8px 16px;border-radius:var(--r);font-size:.8rem;font-weight:700;transition:var(--tr)}
+.mb.cn{background:var(--s3);border:1px solid var(--ln);color:var(--t2)}.mb.cn:hover{color:var(--tx)}
+.mb.cd{background:var(--rd);color:#fff}.mb.cd:hover{opacity:.85}
+.mb.cb{background:var(--am);color:#000}.mb.cb:hover{opacity:.85}
+.tw{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column-reverse;gap:7px;z-index:500}
+.toast{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;background:var(--s3);border:1px solid var(--ln2);border-radius:var(--rl);font-size:.78rem;font-weight:500;box-shadow:0 10px 36px rgba(0,0,0,.7);animation:tin .2s cubic-bezier(.34,1.56,.64,1) both}
+.toast.ok{border-color:rgba(34,213,90,.3);color:var(--gn)}
+.toast.err{border-color:rgba(255,79,114,.3);color:var(--rd)}
+.toast.warn{border-color:rgba(255,184,77,.3);color:var(--am)}
+@keyframes tin{from{opacity:0;transform:translateY(7px) scale(.95)}to{opacity:1;transform:none}}
+.sb2{position:relative}
+.sb2 i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:.72rem;pointer-events:none}
+.sb2 input{background:var(--s3);border:1px solid var(--ln);border-radius:var(--r);padding:7px 11px 7px 28px;outline:none;width:190px;font-size:.78rem;transition:var(--tr)}
+.sb2 input:focus{border-color:var(--gn);box-shadow:0 0 0 2px rgba(34,213,90,.08)}
+.sb2 input::placeholder{color:var(--t3)}
+.sel{background:var(--s3);border:1px solid var(--ln);border-radius:var(--r);padding:7px 11px;outline:none;font-size:.78rem;cursor:pointer}
+.hidden{display:none!important}
+@media(max-width:1100px){.g-main{grid-template-columns:1fr}.krow{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){:root{--sw:0px}.sb{display:none}.main{margin-left:0}.krow{grid-template-columns:1fr 1fr}.dr{width:100%}}
+</style>
+</head>
+<body>
+<div class="amb a1"></div><div class="amb a2"></div>
+<div class="shell">
+<aside class="sb">
+  <div class="sb-top">
+    <div class="logo-r"><div class="lmark"><i class="fa-solid fa-music"></i></div><div><div class="ltxt">DariusMusic</div><div class="lsub">admin_console v4</div></div></div>
+    <div class="acard"><div class="aava" id="sbAva">DM</div><div style="min-width:0;flex:1"><div class="an" id="sbName">Admin</div><div class="ar">● super_admin</div></div><button class="aout hidden" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+  </div>
+  <nav class="nav">
+    <div class="nsect">Dashboard</div>
+    <div class="ni active" data-page="overview"><i class="fa-solid fa-gauge-high"></i>Aperçu<span class="nbadge" id="nb-overview">—</span></div>
+    <div class="nsect">Utilisateurs</div>
+    <div class="ni" data-page="users"><i class="fa-solid fa-users"></i>Utilisateurs<span class="nbadge" id="nb-users">—</span></div>
+    <div class="nsect">Contenu</div>
+    <div class="ni" data-page="musiques"><i class="fa-solid fa-music"></i>Musiques<span class="nbadge" id="nb-musiques">—</span></div>
+    <div class="ni" data-page="playlists"><i class="fa-solid fa-list-music"></i>Listes de lecture<span class="nbadge" id="nb-playlists">—</span></div>
+    <div class="ni" data-page="suppressions"><i class="fa-solid fa-trash-can"></i>Suppressions<span class="nbadge" id="nb-suppressions" style="color:var(--rd)">—</span></div>
+    <div class="nsect">Système</div>
+    <div class="ni" data-page="admins"><i class="fa-solid fa-user-shield"></i>Administrateurs<span class="nbadge" id="nb-admins">—</span></div>
+    <div class="ni" data-page="stats"><i class="fa-solid fa-chart-area"></i>Statistiques</div>
+    <div class="ni" data-page="system"><i class="fa-solid fa-server"></i>Système</div>
+  </nav>
+  <div class="sb-foot"><a href="index.html" class="sfbtn out"><i class="fa-solid fa-arrow-left"></i>Retour au site</a><button class="sfbtn go" id="refreshBtn"><i class="fa-solid fa-arrows-rotate"></i>Actualiser</button></div>
+</aside>
+<div class="main">
+  <header class="hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="bc"><span>dariusmusic</span><i class="fa-solid fa-chevron-right"></i><span id="bcPage">aperçu</span></div>
+      <div class="live-b"><div class="ldot"></div><span class="ltxt2">LIVE</span></div>
+    </div>
+    <div class="hr"><span class="sync-t" id="syncT">—</span><button class="hb gh" id="refreshBtnTop"><i class="fa-solid fa-arrows-rotate"></i>Sync</button></div>
+  </header>
+  <div class="pages">
+
+    <!-- APERCU -->
+    <div class="page active" id="page-overview">
+      <div class="ph"><div><div class="ptitle">Aperçu général</div><div class="psub">vue consolidée de toute la plateforme</div></div></div>
+      <div class="krow">
+        <div class="kc" style="--kc:rgba(34,213,90,.12);--ki:var(--gn);--kfill:var(--gn)"><div class="kc-r"><div class="kc-l">users_total</div><div class="kc-i"><i class="fa-solid fa-users"></i></div></div><div class="kc-v" id="ov-users">—</div><div class="kc-s">Profils Firestore</div><div class="kbar"><div class="kfill" id="kb-users"></div></div></div>
+        <div class="kc" style="--kc:rgba(77,166,255,.12);--ki:var(--bl);--kfill:var(--bl)"><div class="kc-r"><div class="kc-l">sign_ins_total</div><div class="kc-i"><i class="fa-solid fa-right-to-bracket"></i></div></div><div class="kc-v" id="ov-signins">—</div><div class="kc-s">Connexions cumulées</div><div class="kbar"><div class="kfill" style="background:var(--bl)" id="kb-si"></div></div></div>
+        <div class="kc" style="--kc:rgba(255,184,77,.12);--ki:var(--am);--kfill:var(--am)"><div class="kc-r"><div class="kc-l">playlists_total</div><div class="kc-i"><i class="fa-solid fa-list-music"></i></div></div><div class="kc-v" id="ov-pl">—</div><div class="kc-s">Playlists créées</div><div class="kbar"><div class="kfill" style="background:var(--am)" id="kb-pl"></div></div></div>
+        <div class="kc" style="--kc:rgba(255,79,114,.12);--ki:var(--rd);--kfill:var(--rd)"><div class="kc-r"><div class="kc-l">deleted_tracks</div><div class="kc-i"><i class="fa-solid fa-trash-can"></i></div></div><div class="kc-v" id="ov-del">—</div><div class="kc-s">Titres supprimés</div><div class="kbar"><div class="kfill" style="background:var(--rd)" id="kb-del"></div></div></div>
+      </div>
+      <div class="g3" style="margin-bottom:14px">
+        <div class="card pad"><div class="card-title" style="margin-bottom:10px">Providers</div><div class="cw"><canvas id="ch-pv"></canvas></div></div>
+        <div class="card pad"><div class="card-title" style="margin-bottom:10px">Playlists / utilisateur</div><div class="cw"><canvas id="ch-pl"></canvas></div></div>
+        <div class="card pad"><div class="card-title" style="margin-bottom:10px">Activité 7 jours</div><div class="cw"><canvas id="ch-act"></canvas></div></div>
+      </div>
+      <div class="g2"><div class="card pad"><div class="card-title" style="margin-bottom:12px">Top Artistes (global)</div><div class="lrows" id="ov-artists"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:12px">Dernières connexions</div><div class="lrows" id="ov-recent"></div></div></div>
+    </div>
+
+    <!-- UTILISATEURS -->
+    <div class="page" id="page-users">
+      <div class="ph"><div><div class="ptitle">Utilisateurs</div><div class="psub">cliquer une ligne pour le détail complet</div></div><div class="pact"><div class="sb2"><i class="fa-solid fa-magnifying-glass"></i><input id="uSearch" type="search" placeholder="Nom, email…"/></div><select class="sel" id="uSort"><option value="lastLoginAt-desc">Connexion ↓</option><option value="signInCount-desc">Accès ↓</option><option value="playlistsCount-desc">Playlists ↓</option><option value="tracksCount-desc">Titres ↓</option><option value="displayName-asc">Nom A→Z</option></select></div></div>
+      <div class="card"><div id="uState" class="sbox"><i class="fa-solid fa-database"></i><span class="spin"></span>Chargement…</div><div class="tbl-w hidden" id="uTable"><table><thead><tr><th>Utilisateur</th><th>Provider</th><th>Accès</th><th>Dernière connexion</th><th>Pl./Titres</th><th>Artistes</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="uBody"></tbody></table></div><div class="notice hidden" id="uNotice">Accès refusé. Vérifiez admins/{uid}.</div></div>
+    </div>
+
+    <!-- MUSIQUES -->
+    <div class="page" id="page-musiques">
+      <div class="ph"><div><div class="ptitle">Musiques</div><div class="psub">titres &amp; artistes dans les playlists utilisateurs</div></div></div>
+      <div class="g4" style="margin-bottom:16px"><div class="ms"><div class="ms-l">tracks_total</div><div class="ms-v" id="m-tracks">—</div></div><div class="ms"><div class="ms-l">unique_artists</div><div class="ms-v" id="m-artists">—</div></div><div class="ms"><div class="ms-l">avg_tracks/user</div><div class="ms-v" id="m-avg">—</div></div><div class="ms"><div class="ms-l">top_provider</div><div class="ms-v" id="m-pv">—</div></div></div>
+      <div class="g2" style="margin-bottom:14px"><div class="card pad"><div class="card-hd"><div><div class="card-title">Top Artistes</div><div class="card-sub">les plus présents dans les playlists</div></div></div><div style="padding:12px"><div class="lrows" id="m-topA"></div></div></div><div class="card pad"><div class="card-hd"><div><div class="card-title">Titres populaires</div><div class="card-sub">morceaux les plus sauvegardés</div></div></div><div style="padding:12px"><div class="lrows" id="m-topT"></div></div></div></div>
+      <div class="card pad"><div class="card-title" style="margin-bottom:12px">Distribution titres / utilisateur</div><div style="height:200px"><canvas id="ch-tracks"></canvas></div></div>
+    </div>
+
+    <!-- PLAYLISTS -->
+    <div class="page" id="page-playlists">
+      <div class="ph"><div><div class="ptitle">Listes de lecture</div><div class="psub">toutes les playlists de tous les utilisateurs</div></div><div class="pact"><div class="sb2"><i class="fa-solid fa-magnifying-glass"></i><input id="plSearch" type="search" placeholder="Playlist, utilisateur…"/></div></div></div>
+      <div class="g4" style="margin-bottom:16px"><div class="ms"><div class="ms-l">playlists_total</div><div class="ms-v" id="pl-total">—</div></div><div class="ms"><div class="ms-l">tracks_total</div><div class="ms-v" id="pl-tracks">—</div></div><div class="ms"><div class="ms-l">avg_tracks/pl</div><div class="ms-v" id="pl-avg">—</div></div><div class="ms"><div class="ms-l">users_avec_playlists</div><div class="ms-v" id="pl-uwp">—</div></div></div>
+      <div class="card"><div class="card-hd"><div><div class="card-title">Toutes les playlists</div><div class="card-sub">cliquer pour voir les titres</div></div></div><div id="plList" style="padding:12px;max-height:520px;overflow-y:auto"></div></div>
+    </div>
+
+    <!-- SUPPRESSIONS -->
+    <div class="page" id="page-suppressions">
+      <div class="ph"><div><div class="ptitle">Suppressions</div><div class="psub">audit trail — chaque titre supprimé par les utilisateurs</div></div></div>
+      <div class="g4" style="margin-bottom:16px"><div class="ms"><div class="ms-l">total_deletions</div><div class="ms-v" style="color:var(--rd)" id="sup-total">—</div></div><div class="ms"><div class="ms-l">users_avec_supp.</div><div class="ms-v" id="sup-users">—</div></div><div class="ms"><div class="ms-l">artiste_le_plus_supp.</div><div class="ms-v" id="sup-artist">—</div></div><div class="ms"><div class="ms-l">dernière_suppression</div><div class="ms-v" id="sup-last">—</div></div></div>
+      <div class="g2"><div class="card"><div class="card-hd"><div><div class="card-title">Log des suppressions</div><div class="card-sub">chronologique ↓</div></div><div class="sb2"><i class="fa-solid fa-magnifying-glass"></i><input id="supSearch" type="search" placeholder="Titre, artiste…"/></div></div><div id="supLog" style="padding:10px;max-height:500px;overflow-y:auto"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:12px">Top artistes supprimés</div><div class="lrows" id="sup-topA"></div><div class="card-title" style="margin:16px 0 12px">Par utilisateur</div><div class="lrows" id="sup-byUser"></div></div></div>
+    </div>
+
+    <!-- ADMINS -->
+    <div class="page" id="page-admins">
+      <div class="ph"><div><div class="ptitle">Administrateurs</div><div class="psub">comptes autorisés à accéder au dashboard</div></div></div>
+      <div class="g-main"><div class="card"><div class="card-hd"><div><div class="card-title">Liste des admins</div><div class="card-sub">collection admins/{uid}</div></div></div><div id="adminList" style="padding:12px"></div></div><div style="display:flex;flex-direction:column;gap:12px"><div class="card pad"><div class="card-title" style="margin-bottom:12px">Permissions</div><div class="lrows"><div class="lr"><div><h4>Lecture users</h4><p>getAllDocs</p></div><span class="bd g">✓ accordé</span></div><div class="lr"><div><h4>Lecture userData</h4><p>playlists</p></div><span class="bd g">✓ accordé</span></div><div class="lr"><div><h4>Suppression user</h4><p>deleteDoc</p></div><span class="bd g">✓ accordé</span></div><div class="lr"><div><h4>Blocage user</h4><p>setDoc blockedUsers</p></div><span class="bd g">✓ accordé</span></div><div class="lr"><div><h4>Auth Firebase</h4><p>Admin SDK requis</p></div><span class="bd a">⚠ backend</span></div></div></div><div class="card pad"><div class="card-title" style="margin-bottom:10px">Firestore Rules</div><pre style="font-family:var(--mono);font-size:.68rem;color:var(--t2);background:var(--s2);padding:10px;border-radius:var(--r);overflow-x:auto;line-height:1.6">match /users/{uid} {
+  allow read: if isAdmin();
+  allow delete: if isAdmin();
+}
+match /admins/{uid} {
+  allow read: if isAdmin();
+}
+function isAdmin() {
+  return exists(/databases/$(database)
+    /documents/admins/$(request.auth.uid));
+}</pre></div></div></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="page" id="page-stats">
+      <div class="ph"><div><div class="ptitle">Statistiques</div><div class="psub">analyses avancées de la plateforme</div></div></div>
+      <div class="g3" style="margin-bottom:14px"><div class="card pad"><div class="card-title" style="margin-bottom:4px">Providers</div><div class="card-sub" style="margin-bottom:12px">répartition méthodes</div><div class="cw"><canvas id="st-pv"></canvas></div></div><div class="card pad"><div class="card-title" style="margin-bottom:4px">Activité hebdo</div><div class="card-sub" style="margin-bottom:12px">connexions 7j</div><div class="cw"><canvas id="st-act"></canvas></div></div><div class="card pad"><div class="card-title" style="margin-bottom:4px">Suppressions / user</div><div class="card-sub" style="margin-bottom:12px">top 10 utilisateurs</div><div class="cw"><canvas id="st-ratio"></canvas></div></div></div>
+      <div class="g2" style="margin-bottom:14px"><div class="card pad"><div class="card-title" style="margin-bottom:12px">Connexions par provider</div><div class="lrows" id="st-pvList"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:12px">Sources de connexion</div><div class="lrows" id="st-srcList"></div></div></div>
+      <div class="card pad"><div class="card-title" style="margin-bottom:12px">Distribution connexions / utilisateur</div><div style="height:180px"><canvas id="st-dist"></canvas></div></div>
+    </div>
+
+    <!-- SYSTÈME -->
+    <div class="page" id="page-system">
+      <div class="ph"><div><div class="ptitle">Système</div><div class="psub">état technique de la plateforme</div></div></div>
+      <div class="g2" style="margin-bottom:14px"><div class="card pad"><div class="card-title" style="margin-bottom:14px">Collections Firestore</div><div id="sys-cols"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:14px">Configuration</div><div class="lrows" id="sys-conf"></div></div></div>
+      <div class="g3"><div class="card pad"><div class="card-title" style="margin-bottom:12px">Utilisateurs bloqués</div><div id="sys-blocked"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:12px">Santé de la base</div><div id="sys-health"></div></div><div class="card pad"><div class="card-title" style="margin-bottom:12px">Métriques</div><div class="lrows" id="sys-info"></div></div></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- DRAWER -->
+<div class="dov" id="dov"></div>
+<div class="dr" id="dr">
+  <div class="dr-hd"><div class="dr-title" id="drTitle">Détail utilisateur</div><button class="dr-cls" id="drClose"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="dr-body">
+    <div class="dtabs"><div class="dta active" data-tab="info">Profil</div><div class="dta" data-tab="playlists">Playlists</div><div class="dta" data-tab="deleted">Suppressions</div><div class="dta" data-tab="actions">Actions</div></div>
+    <div class="tp active" id="tp-info"></div>
+    <div class="tp" id="tp-playlists"></div>
+    <div class="tp" id="tp-deleted"></div>
+    <div class="tp" id="tp-actions"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mov" id="mov"><div class="mo"><h3 id="moTitle">Confirmer</h3><p id="moMsg">Êtes-vous sûr ?</p><div class="mob"><button class="mb cn" id="moCancel">Annuler</button><button class="mb" id="moOk">Confirmer</button></div></div></div>
+<div class="tw" id="tw"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut,
+} from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  setDoc,
+  deleteDoc,
+  serverTimestamp,
+} from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBWR1g_AqlJ09y0Cystr3CdsiyVV2peAc0",
+  authDomain: "projet-lecteur-audio.firebaseapp.com",
+  projectId: "projet-lecteur-audio",
+  storageBucket: "projet-lecteur-audio.firebasestorage.app",
+  messagingSenderId: "483734567506",
+  appId: "1:483734567506:web:4a501ab48581eb7a7b7d8b",
+});
+const auth = getAuth(app),
+  db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+let allUsers = [],
+  allUD = [],
+  adminIds = new Set(),
+  blockedIds = new Set(),
+  allDel = {};
+let charts = {},
+  drawerUid = null;
+const esc = (s) =>
+  String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+const inits = (n, e) => {
+  const s = (n || e || "U").trim().split(/\s+/).filter(Boolean);
+  return s.length >= 2
+    ? (s[0][0] + s[1][0]).toUpperCase()
+    : s[0].slice(0, 2).toUpperCase();
+};
+const toDate = (v) => {
+  if (!v) return null;
+  if (typeof v?.toDate === "function") return v.toDate();
+  if (v instanceof Date) return v;
+  const d = new Date(v);
+  return isNaN(d) ? null : d;
+};
+const fmtD = (v) => {
+  const d = toDate(v);
+  if (!d) return "—";
+  return d.toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+};
+const isToday = (v) => {
+  const d = toDate(v);
+  if (!d) return false;
+  const n = new Date();
+  return (
+    d.getDate() === n.getDate() &&
+    d.getMonth() === n.getMonth() &&
+    d.getFullYear() === n.getFullYear()
+  );
+};
+const pvLbl = (p) => {
+  if (!p) return "—";
+  if (p.includes("google")) return "Google";
+  if (p.includes("password")) return "Email";
+  return p;
+};
+const pvCls = (p) => {
+  if (!p) return "gr";
+  if (p.includes("google")) return "b";
+  if (p.includes("password")) return "g";
+  return "gr";
+};
+const animBar = (id, pct) =>
+  setTimeout(() => {
+    const el = $(id);
+    if (el) el.style.width = Math.min(100, pct) + "%";
+  }, 150);
+function toast(msg, type = "", dur = 3000) {
+  const d = document.createElement("div");
+  const ic = {
+    ok: "fa-circle-check",
+    err: "fa-circle-exclamation",
+    warn: "fa-triangle-exclamation",
+  };
+  d.className = "toast" + (type ? " " + type : "");
+  d.innerHTML = `<i class="fa-solid ${ic[type] || "fa-circle-info"}"></i>${msg}`;
+  $("tw").appendChild(d);
+  setTimeout(() => {
+    d.style.cssText = "opacity:0;transform:translateY(6px);transition:.3s";
+    setTimeout(() => d.remove(), 350);
+  }, dur);
+}
+const dm = () => new Map(allUD.map((u) => [u.uid, u]));
+function uArt(entry) {
+  const artists = new Map(),
+    tracks = [];
+  (entry?.playlists || []).forEach((pl) => {
+    (pl?.tracks || []).forEach((t) => {
+      const art = String(t?.artist || t?.channel || "Inconnu").trim();
+      artists.set(art, (artists.get(art) || 0) + 1);
+      tracks.push({
+        artist: art,
+        title: String(t?.title || "Titre").trim(),
+        cover: t?.cover || t?.thumbnail || "",
+      });
+    });
+  });
+  return {
+    artists,
+    tracks,
+    topArtists: [...artists.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([n]) => n),
+  };
+}
+function enrich() {
+  const m = dm();
+  return allUsers.map((u) => {
+    const ud = m.get(u.uid) || {};
+    const pls = Array.isArray(ud.playlists) ? ud.playlists : [];
+    const pc = pls.length,
+      tc = pls.reduce(
+        (s, p) => s + (Array.isArray(p?.tracks) ? p.tracks.length : 0),
+        0,
+      );
+    const { topArtists } = uArt(ud);
+    return {
+      ...u,
+      playlists: pls,
+      playlistsCount: pc,
+      tracksCount: tc,
+      artistsPreview: topArtists.slice(0, 4),
+      userData: ud,
+      deletedCount: (allDel[u.uid] || []).length,
+      isBlocked: blockedIds.has(u.uid),
+    };
+  });
+}
+function agg(enriched) {
+  const total = allUsers.length,
+    signIns = allUsers.reduce((s, u) => s + Number(u.signInCount || 0), 0),
+    today = allUsers.filter((u) => isToday(u.lastLoginAt)).length,
+    totalPl = enriched.reduce((s, u) => s + u.playlistsCount, 0),
+    totalTr = enriched.reduce((s, u) => s + u.tracksCount, 0),
+    totalDel = Object.values(allDel).reduce((s, a) => s + a.length, 0);
+  const artistSet = new Set();
+  enriched.forEach((u) =>
+    (u.artistsPreview || []).forEach((a) => artistSet.add(a)),
+  );
+  const pvs = {};
+  allUsers.forEach((u) => {
+    const k = pvLbl(u.providerId);
+    pvs[k] = (pvs[k] || 0) + 1;
+  });
+  const topPv = Object.entries(pvs).sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+  return {
+    total,
+    signIns,
+    today,
+    totalPl,
+    totalTr,
+    totalDel,
+    artistSet,
+    pvs,
+    topPv,
+    avgSi: total ? (signIns / total).toFixed(1) : "0",
+    avgTr: total ? (totalTr / total).toFixed(1) : "0",
+  };
+}
+const CD = {
+  color: "#9090a0",
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: "#1c1c24",
+      borderColor: "rgba(255,255,255,.1)",
+      borderWidth: 1,
+      titleFont: { family: "'JetBrains Mono'", size: 10 },
+      bodyFont: { family: "'JetBrains Mono'", size: 10 },
+      padding: 9,
+      cornerRadius: 7,
+    },
+  },
+};
+const dC = (k) => {
+  if (charts[k]) {
+    charts[k].destroy();
+    delete charts[k];
+  }
+};
+Chart.defaults.color = "#9090a0";
+Chart.defaults.font.family = "'JetBrains Mono'";
+function mkDonut(id, data, key) {
+  dC(key);
+  const e = Object.entries(data);
+  charts[key] = new Chart($(id), {
+    type: "doughnut",
+    data: {
+      labels: e.map(([k]) => k),
+      datasets: [
+        {
+          data: e.map(([, v]) => v),
+          backgroundColor: [
+            "rgba(77,166,255,.75)",
+            "rgba(34,213,90,.75)",
+            "rgba(167,139,250,.75)",
+            "rgba(255,184,77,.75)",
+          ],
+          borderColor: "transparent",
+          borderWidth: 0,
+          hoverOffset: 4,
+        },
+      ],
+    },
+    options: {
+      ...CD,
+      cutout: "68%",
+      plugins: {
+        ...CD.plugins,
+        legend: {
+          display: true,
+          position: "bottom",
+          labels: { color: "#9090a0", padding: 10, font: { size: 10 } },
+        },
+      },
+    },
+  });
+}
+function mkBar(id, labels, data, color, key) {
+  dC(key);
+  charts[key] = new Chart($(id), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          data,
+          backgroundColor: color + "99",
+          borderColor: color,
+          borderWidth: 1,
+          borderRadius: 5,
+          borderSkipped: false,
+        },
+      ],
+    },
+    options: {
+      ...CD,
+      scales: {
+        x: {
+          grid: { color: "rgba(255,255,255,.04)" },
+          ticks: { color: "#9090a0", font: { size: 9 } },
+        },
+        y: {
+          grid: { color: "rgba(255,255,255,.04)" },
+          ticks: { color: "#9090a0", font: { size: 9 }, precision: 0 },
+        },
+      },
+      plugins: { ...CD.plugins },
+    },
+  });
+}
+function mkLine(id, labels, data, color, key) {
+  dC(key);
+  charts[key] = new Chart($(id), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          data,
+          borderColor: color,
+          backgroundColor: color + "18",
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: color,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          borderWidth: 2,
+        },
+      ],
+    },
+    options: {
+      ...CD,
+      scales: {
+        x: {
+          grid: { color: "rgba(255,255,255,.04)" },
+          ticks: { color: "#9090a0", font: { size: 9 } },
+        },
+        y: {
+          grid: { color: "rgba(255,255,255,.04)" },
+          ticks: { color: "#9090a0", font: { size: 9 }, precision: 0 },
+        },
+      },
+      plugins: { ...CD.plugins },
+    },
+  });
+}
+function sortU(u, sf) {
+  const [field, dir] = (sf || "lastLoginAt-desc").split("-");
+  return [...u].sort((a, b) => {
+    let av = a[field],
+      bv = b[field];
+    if (["createdAt", "lastLoginAt"].includes(field)) {
+      av = toDate(av)?.getTime() || 0;
+      bv = toDate(bv)?.getTime() || 0;
+    }
+    if (["displayName", "email"].includes(field)) {
+      av = String(av || "").toLowerCase();
+      bv = String(bv || "").toLowerCase();
+    }
+    if (["signInCount", "playlistsCount", "tracksCount"].includes(field)) {
+      av = Number(av || 0);
+      bv = Number(bv || 0);
+    }
+    if (av < bv) return dir === "asc" ? -1 : 1;
+    if (av > bv) return dir === "asc" ? 1 : -1;
+    return 0;
+  });
+}
+function filterU(u, q) {
+  if (!q) return u;
+  const ql = q.toLowerCase();
+  return u.filter((x) =>
+    [
+      x.displayName || "",
+      x.email || "",
+      pvLbl(x.providerId),
+      ...(x.artistsPreview || []),
+    ].some((v) => String(v).toLowerCase().includes(ql)),
+  );
+}
+function days7() {
+  const d = [],
+    l = [];
+  for (let i = 6; i >= 0; i--) {
+    const x = new Date();
+    x.setDate(x.getDate() - i);
+    l.push(x.toLocaleDateString("fr-FR", { weekday: "short" }));
+    d.push(x);
+  }
+  return { days: d, labels: l };
+}
+function renderOverview(enriched, a) {
+  $("ov-users").textContent = a.total;
+  $("ov-signins").textContent = a.signIns;
+  $("ov-pl").textContent = a.totalPl;
+  $("ov-del").textContent = a.totalDel;
+  animBar("kb-users", 100);
+  animBar(
+    "kb-si",
+    Math.min(100, (a.signIns / Math.max(1, a.total * 10)) * 100),
+  );
+  animBar("kb-pl", Math.min(100, (a.totalPl / Math.max(1, a.total * 3)) * 100));
+  animBar("kb-del", Math.min(100, a.totalDel * 3));
+  mkDonut("ch-pv", a.pvs, "ov-pv");
+  const bins = { 0: 0, "1-2": 0, "3-5": 0, "6-10": 0, "10+": 0 };
+  enriched.forEach((u) => {
+    const c = u.playlistsCount;
+    if (c === 0) bins["0"]++;
+    else if (c <= 2) bins["1-2"]++;
+    else if (c <= 5) bins["3-5"]++;
+    else if (c <= 10) bins["6-10"]++;
+    else bins["10+"]++;
+  });
+  mkBar(
+    "ch-pl",
+    Object.keys(bins),
+    Object.values(bins),
+    "rgba(255,184,77,1)",
+    "ov-pl-c",
+  );
+  const { days, labels } = days7();
+  const cnts = days.map(
+    (day) =>
+      allUsers.filter((u) => {
+        const d = toDate(u.lastLoginAt);
+        if (!d) return false;
+        return (
+          d.getDate() === day.getDate() &&
+          d.getMonth() === day.getMonth() &&
+          d.getFullYear() === day.getFullYear()
+        );
+      }).length,
+  );
+  mkLine("ch-act", labels, cnts, "rgba(77,166,255,1)", "ov-act");
+  const arts = new Map();
+  enriched.forEach((u) =>
+    uArt(u.userData || {}).artists.forEach((c, n) =>
+      arts.set(n, (arts.get(n) || 0) + c),
+    ),
+  );
+  const topA = [...arts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $("ov-artists").innerHTML =
+    topA
+      .map(
+        ([n, c], i) =>
+          `<div class="lr"><div><span class="rk">#${i + 1}</span><h4>${esc(n)}</h4></div><span class="lr-v">${c}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">Aucun artiste.</div>`;
+  const rec = [...allUsers]
+    .sort(
+      (a, b) =>
+        (toDate(b.lastLoginAt)?.getTime() || 0) -
+        (toDate(a.lastLoginAt)?.getTime() || 0),
+    )
+    .slice(0, 6);
+  $("ov-recent").innerHTML = rec
+    .map(
+      (u) =>
+        `<div class="lr"><div><h4>${esc(u.displayName || "User")}</h4><p>${esc(fmtD(u.lastLoginAt))}</p></div><span class="bd ${isToday(u.lastLoginAt) ? "g" : "gr"}">${isToday(u.lastLoginAt) ? "today" : "récent"}</span></div>`,
+    )
+    .join("");
+}
+function renderUsers() {
+  const q = $("uSearch").value.trim(),
+    sf = $("uSort").value;
+  let users = sortU(filterU(enrich(), q), sf);
+  const state = $("uState"),
+    tbl = $("uTable"),
+    body = $("uBody");
+  if (!users.length) {
+    tbl.classList.add("hidden");
+    state.classList.remove("hidden");
+    state.innerHTML =
+      '<i class="fa-solid fa-magnifying-glass"></i>Aucun résultat.';
+    return;
+  }
+  state.classList.add("hidden");
+  tbl.classList.remove("hidden");
+  body.innerHTML = users
+    .map((u) => {
+      const av = u.photoURL
+        ? `<img src="${u.photoURL}" referrerpolicy="no-referrer" alt=""/>`
+        : `${inits(u.displayName, u.email)}`;
+      const isAdm = adminIds.has(u.uid);
+      const status = isAdm
+        ? `<span class="bd r"><i class="fa-solid fa-user-shield"></i>admin</span>`
+        : u.isBlocked
+          ? `<span class="bd a"><i class="fa-solid fa-ban"></i>bloqué</span>`
+          : isToday(u.lastLoginAt)
+            ? `<span class="bd g"><i class="fa-solid fa-circle" style="font-size:.35rem"></i>actif</span>`
+            : `<span class="bd gr"><i class="fa-regular fa-clock"></i>inactif</span>`;
+      const chips = u.artistsPreview?.length
+        ? `<div class="chips">${u.artistsPreview.map((a) => `<span class="chip">${esc(a)}</span>`).join("")}</div>`
+        : `<span class="mono">—</span>`;
+      const blkLbl = u.isBlocked ? "Débloquer" : "Bloquer",
+        blkIco = u.isBlocked ? "fa-lock-open" : "fa-ban";
+      return `<tr class="${u.isBlocked ? "blocked" : ""}" data-uid="${esc(u.uid)}"><td><div class="uc"><div class="av">${av}</div><div><div class="un">${esc(u.displayName || "User")}</div><div class="ue">${esc(u.email || "—")}</div></div></div></td><td><span class="bd ${pvCls(u.providerId)}">${esc(pvLbl(u.providerId))}</span></td><td class="mono">${u.signInCount || 0}</td><td class="mono" style="font-size:.72rem">${esc(fmtD(u.lastLoginAt))}</td><td class="mono">${u.playlistsCount}pl·${u.tracksCount}tr</td><td>${chips}</td><td>${status}${u.deletedCount ? ` <span class="bd r"><i class="fa-solid fa-trash-can"></i>${u.deletedCount}</span>` : ""}</td><td><div class="abtns"><button class="ab v" onclick="event.stopPropagation();openDrawer('${esc(u.uid)}')"><i class="fa-solid fa-eye"></i>Voir</button>${!isAdm ? `<button class="ab bl" onclick="event.stopPropagation();confirmBlock('${esc(u.uid)}','${esc(u.displayName || u.email)}',${u.isBlocked})"><i class="fa-solid ${blkIco}"></i>${blkLbl}</button><button class="ab dl" onclick="event.stopPropagation();confirmDelete('${esc(u.uid)}','${esc(u.displayName || u.email)}')"><i class="fa-solid fa-trash-can"></i></button>` : ""}</div></td></tr>`;
+    })
+    .join("");
+  body
+    .querySelectorAll("tr[data-uid]")
+    .forEach((tr) =>
+      tr.addEventListener("click", () => openDrawer(tr.dataset.uid)),
+    );
+}
+function renderMusiques(enriched, a) {
+  $("m-tracks").textContent = a.totalTr;
+  $("m-artists").textContent = a.artistSet.size;
+  $("m-avg").textContent = a.avgTr;
+  $("m-pv").textContent = a.topPv;
+  const arts = new Map(),
+    tracks = new Map();
+  enriched.forEach((u) => {
+    const d = uArt(u.userData || {});
+    d.artists.forEach((c, n) => arts.set(n, (arts.get(n) || 0) + c));
+    d.tracks.forEach((t) => {
+      const k = t.artist + "__" + t.title;
+      const p = tracks.get(k) || { ...t, count: 0 };
+      p.count++;
+      tracks.set(k, p);
+    });
+  });
+  const topA = [...arts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8),
+    topT = [...tracks.values()].sort((a, b) => b.count - a.count).slice(0, 8);
+  $("m-topA").innerHTML =
+    topA
+      .map(
+        ([n, c], i) =>
+          `<div class="lr"><div><span class="rk">#${i + 1}</span><h4>${esc(n)}</h4><p>${c} occ.</p></div><span class="lr-v">${c}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">Aucun artiste.</div>`;
+  $("m-topT").innerHTML =
+    topT
+      .map(
+        (t, i) =>
+          `<div class="lr"><div><span class="rk">#${i + 1}</span><h4>${esc(t.title)}</h4><p>${esc(t.artist)}</p></div><span class="lr-v">${t.count}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">Aucun titre.</div>`;
+  const bins = {};
+  enriched.forEach((u) => {
+    const k = Math.min(u.tracksCount, 50);
+    bins[k] = (bins[k] || 0) + 1;
+  });
+  const sorted = Object.entries(bins).sort(
+    (a, b) => Number(a[0]) - Number(b[0]),
+  );
+  mkBar(
+    "ch-tracks",
+    sorted.map(([k]) => k),
+    sorted.map(([, v]) => v),
+    "rgba(34,213,90,1)",
+    "m-dist",
+  );
+}
+function renderPlaylists() {
+  const enriched = enrich();
+  const q = ($("plSearch").value || "").trim().toLowerCase();
+  const allPls = [];
+  enriched.forEach((u) =>
+    u.playlists.forEach((pl) => {
+      if (
+        !q ||
+        [pl.name || "", u.displayName || "", u.email || ""].some((v) =>
+          v.toLowerCase().includes(q),
+        )
+      )
+        allPls.push({
+          ...pl,
+          owner: u.displayName || u.email || u.uid,
+          ownerId: u.uid,
+        });
+    }),
+  );
+  const totalPl = allPls.length,
+    totalTr = allPls.reduce(
+      (s, p) => s + (Array.isArray(p?.tracks) ? p.tracks.length : 0),
+      0,
+    ),
+    uwp = new Set(allPls.map((p) => p.ownerId)).size;
+  $("pl-total").textContent = totalPl;
+  $("pl-tracks").textContent = totalTr;
+  $("pl-avg").textContent = totalPl ? (totalTr / totalPl).toFixed(1) : "0";
+  $("pl-uwp").textContent = uwp;
+  $("plList").innerHTML = allPls.length
+    ? allPls
+        .map((pl) => {
+          const trs = Array.isArray(pl?.tracks) ? pl.tracks : [];
+          return `<div class="pli"><div class="plih" onclick="togglePl(this)"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.1rem">${pl.emoji || "🎵"}</span><div><div style="font-size:.82rem;font-weight:600">${esc(pl.name || "Playlist")}</div><div style="font-size:.68rem;color:var(--t3);font-family:var(--mono)">${esc(pl.owner)} · ${trs.length} titre(s)</div></div></div><i class="fa-solid fa-chevron-down" style="color:var(--t3);font-size:.7rem;transition:var(--tr)"></i></div><div class="plt">${trs.length ? trs.map((t, j) => `<div class="pltr"><span class="pltn">${j + 1}</span><div class="plta">${t.cover || t.thumbnail ? `<img src="${esc(t.cover || t.thumbnail)}" alt="" onerror="this.style.display='none'"/>` : `<i class="fa-solid fa-music"></i>`}</div><div style="min-width:0"><div style="font-size:.79rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title || "—")}</div><div style="font-size:.68rem;color:var(--t3)">${esc(t.artist || t.channel || "—")}</div></div></div>`).join("") : `<div style="padding:10px 12px;color:var(--t3);font-size:.75rem;font-family:var(--mono)">Playlist vide.</div>`}</div></div>`;
+        })
+        .join("")
+    : `<div class="sbox"><i class="fa-solid fa-list-music"></i>Aucune playlist trouvée.</div>`;
+}
+window.togglePl = function (h) {
+  const t = h.nextElementSibling,
+    ch = h.querySelector("i");
+  const op = t.style.display === "block";
+  t.style.display = op ? "none" : "block";
+  ch.style.transform = op ? "" : "rotate(180deg)";
+};
+function renderSuppressions() {
+  const q = ($("supSearch").value || "").trim().toLowerCase();
+  const all = [];
+  Object.entries(allDel).forEach(([uid, arr]) => {
+    const u = allUsers.find((x) => x.uid === uid);
+    arr.forEach((d) =>
+      all.push({
+        ...d,
+        userName: u?.displayName || u?.email || uid,
+        userUid: uid,
+      }),
+    );
+  });
+  all.sort(
+    (a, b) =>
+      (toDate(b.deletedAt)?.getTime() || 0) -
+      (toDate(a.deletedAt)?.getTime() || 0),
+  );
+  const filtered = q
+    ? all.filter((d) =>
+        [d.title || "", d.artist || "", d.userName || ""].some((v) =>
+          v.toLowerCase().includes(q),
+        ),
+      )
+    : all;
+  const usersWithDel = new Set(all.map((d) => d.userUid)).size;
+  const artCount = {};
+  all.forEach((d) => {
+    if (d.artist) artCount[d.artist] = (artCount[d.artist] || 0) + 1;
+  });
+  const topArt =
+    Object.entries(artCount).sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+  $("sup-total").textContent = all.length;
+  $("sup-users").textContent = usersWithDel;
+  $("sup-artist").textContent =
+    topArt.length > 12 ? topArt.slice(0, 12) + "…" : topArt;
+  $("sup-last").textContent = all[0] ? fmtD(all[0].deletedAt) : "—";
+  $("supLog").innerHTML = filtered.length
+    ? filtered
+        .map(
+          (d) =>
+            `<div class="de"><div class="dei"><i class="fa-solid fa-trash-can"></i></div><div style="min-width:0;flex:1"><div class="det">${esc(d.title || "Titre inconnu")}</div><div class="dem">${esc(d.artist || "—")} · ${esc(d.playlistName || "—")}</div><div class="def"><i class="fa-solid fa-user" style="font-size:.6rem"></i> ${esc(d.userName)} · ${esc(fmtD(d.deletedAt))}</div></div></div>`,
+        )
+        .join("")
+    : `<div class="sbox"><i class="fa-solid fa-trash-can"></i>Aucune suppression.</div>`;
+  const topA = [...Object.entries(artCount)]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+  $("sup-topA").innerHTML =
+    topA
+      .map(
+        ([n, c], i) =>
+          `<div class="lr"><div><span class="rk">#${i + 1}</span><h4>${esc(n)}</h4></div><span class="lr-v" style="color:var(--rd)">${c}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">—</div>`;
+  const byUser = {};
+  all.forEach((d) => {
+    if (!byUser[d.userUid]) byUser[d.userUid] = { count: 0, name: d.userName };
+    byUser[d.userUid].count++;
+  });
+  const topU = [...Object.entries(byUser)]
+    .sort((a, b) => b[1].count - a[1].count)
+    .slice(0, 5);
+  $("sup-byUser").innerHTML =
+    topU
+      .map(
+        ([, v]) =>
+          `<div class="lr"><div><h4>${esc(v.name)}</h4></div><span class="lr-v" style="color:var(--rd)">${v.count}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">—</div>`;
+}
+function renderAdmins() {
+  const umap = new Map(allUsers.map((u) => [u.uid, u]));
+  $("adminList").innerHTML =
+    [...adminIds]
+      .map((uid) => {
+        const u = umap.get(uid);
+        const av = u?.photoURL
+          ? `<img src="${u.photoURL}" referrerpolicy="no-referrer" alt=""/>`
+          : inits(u?.displayName, u?.email) || "AD";
+        return `<div class="adrow"><div class="av" style="background:linear-gradient(135deg,var(--rd),#c0364e)">${av}</div><div style="min-width:0;flex:1"><div style="font-size:.82rem;font-weight:600">${esc(u?.displayName || "Admin")}</div><div style="font-size:.7rem;color:var(--t3);font-family:var(--mono)">${esc(u?.email || uid)}</div></div><span class="bd r">admin</span></div>`;
+      })
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px;font-family:var(--mono)">Aucun admin trouvé.</div>`;
+}
+function renderStats(enriched, a) {
+  mkDonut("st-pv", a.pvs, "st-pv-c");
+  const { days, labels } = days7();
+  const cnts = days.map(
+    (day) =>
+      allUsers.filter((u) => {
+        const d = toDate(u.lastLoginAt);
+        if (!d) return false;
+        return (
+          d.getDate() === day.getDate() &&
+          d.getMonth() === day.getMonth() &&
+          d.getFullYear() === day.getFullYear()
+        );
+      }).length,
+  );
+  mkLine("st-act", labels, cnts, "rgba(34,213,90,1)", "st-act-c");
+  const topDel = [...enriched]
+    .sort((a, b) => b.deletedCount - a.deletedCount)
+    .slice(0, 10);
+  const pts = topDel.map((u) => u.deletedCount);
+  mkBar(
+    "st-ratio",
+    topDel.map((u) => (u.displayName || "User").split(" ")[0]),
+    pts,
+    "rgba(255,79,114,1)",
+    "st-rat",
+  );
+  const siB = { 0: 0, "1-3": 0, "4-10": 0, "11-20": 0, "20+": 0 };
+  allUsers.forEach((u) => {
+    const c = Number(u.signInCount || 0);
+    if (c === 0) siB["0"]++;
+    else if (c <= 3) siB["1-3"]++;
+    else if (c <= 10) siB["4-10"]++;
+    else if (c <= 20) siB["11-20"]++;
+    else siB["20+"]++;
+  });
+  mkBar(
+    "st-dist",
+    Object.keys(siB),
+    Object.values(siB),
+    "rgba(167,139,250,1)",
+    "st-dist-c",
+  );
+  $("st-pvList").innerHTML =
+    Object.entries(a.pvs)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([n, c]) =>
+          `<div class="lr"><div><h4>${esc(n)}</h4></div><span class="lr-v">${c}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">—</div>`;
+  const srcs = {};
+  allUsers.forEach((u) => {
+    const k = String(u.lastLoginSource || "site");
+    srcs[k] = (srcs[k] || 0) + 1;
+  });
+  $("st-srcList").innerHTML =
+    Object.entries(srcs)
+      .sort((a, b) => b[1] - a[1])
+      .map(
+        ([n, c]) =>
+          `<div class="lr"><div><h4>${esc(n)}</h4></div><span class="lr-v">${c}</span></div>`,
+      )
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;padding:8px">—</div>`;
+}
+function renderSystem(a) {
+  const now = new Date().toLocaleString("fr-FR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+  $("sys-cols").innerHTML = [
+    { l: "users", v: `${allUsers.length} docs`, ok: allUsers.length > 0 },
+    { l: "userData", v: `${allUD.length} docs`, ok: true },
+    { l: "admins", v: `${adminIds.size} docs`, ok: adminIds.size > 0 },
+    { l: "blockedUsers", v: `${blockedIds.size} docs`, ok: true },
+    {
+      l: "deletedTracks",
+      v: `${Object.keys(allDel).length} entrées`,
+      ok: true,
+    },
+    { l: "last_sync", v: now, ok: true },
+  ]
+    .map(
+      (s) =>
+        `<div class="sysr"><div class="sysl"><div class="syd ${s.ok ? "ok" : "warn"}"></div><span style="font-size:.78rem;font-weight:500">${esc(s.l)}</span></div><span style="font-size:.72rem;font-family:var(--mono);color:var(--t3)">${esc(s.v)}</span></div>`,
+    )
+    .join("");
+  $("sys-conf").innerHTML = [
+    { l: "authDomain", v: "projet-lecteur-audio.firebaseapp.com" },
+    { l: "projectId", v: "projet-lecteur-audio" },
+    { l: "hosting", v: "InfinityFree" },
+    { l: "sdk", v: "Firebase 12.10.0" },
+    { l: "chart.js", v: "4.4.1" },
+  ]
+    .map(
+      (s) =>
+        `<div class="lr"><div><h4 class="mono">${esc(s.l)}</h4></div><span class="lr-v mono" style="font-size:.7rem">${esc(s.v)}</span></div>`,
+    )
+    .join("");
+  const ubmap = new Map(allUsers.map((u) => [u.uid, u]));
+  $("sys-blocked").innerHTML =
+    [...blockedIds]
+      .map((uid) => {
+        const u = ubmap.get(uid);
+        const av = u?.photoURL
+          ? `<img src="${u.photoURL}" referrerpolicy="no-referrer" alt=""/>`
+          : inits(u?.displayName, u?.email) || "?";
+        return `<div class="adrow"><div class="av" style="background:linear-gradient(135deg,var(--am),#c08000)">${av}</div><div style="min-width:0;flex:1"><div style="font-size:.8rem;font-weight:600">${esc(u?.displayName || uid)}</div><div style="font-size:.68rem;color:var(--t3);font-family:var(--mono)">${esc(u?.email || "—")}</div></div><button class="ab v" style="font-size:.65rem" onclick="confirmBlock('${esc(uid)}','${esc(u?.displayName || uid)}',true)"><i class="fa-solid fa-lock-open"></i>Débloquer</button></div>`;
+      })
+      .join("") ||
+    `<div style="color:var(--t3);font-size:.78rem;font-family:var(--mono);padding:4px">Aucun bloqué.</div>`;
+  const health = [
+    { l: "Connexion Firestore", ok: allUsers.length >= 0, v: "ok" },
+    {
+      l: "Collection users",
+      ok: allUsers.length > 0,
+      v: allUsers.length > 0 ? "données présentes" : "vide",
+    },
+    {
+      l: "Collection admins",
+      ok: adminIds.size > 0,
+      v: adminIds.size > 0 ? "configurée" : "⚠ aucun admin",
+    },
+    { l: "Audit trail", ok: true, v: "activé" },
+  ];
+  $("sys-health").innerHTML = health
+    .map(
+      (h) =>
+        `<div class="sysr"><div class="sysl"><div class="syd ${h.ok ? "ok" : "err"}"></div><span style="font-size:.78rem">${esc(h.l)}</span></div><span style="font-size:.7rem;font-family:var(--mono);color:${h.ok ? "var(--t3)" : "var(--rd)"}">${esc(h.v)}</span></div>`,
+    )
+    .join("");
+  $("sys-info").innerHTML = [
+    { l: "actifs_aujourd'hui", v: a.today },
+    { l: "avg_sign_ins", v: a.avgSi },
+    { l: "avg_tracks", v: a.avgTr },
+    { l: "total_suppressions", v: a.totalDel },
+    { l: "admins_count", v: adminIds.size },
+  ]
+    .map(
+      (s) =>
+        `<div class="lr"><div><h4 class="mono">${esc(s.l)}</h4></div><span class="lr-v">${esc(String(s.v))}</span></div>`,
+    )
+    .join("");
+}
+function updateBadges(enriched, a) {
+  $("nb-overview").textContent = a.total;
+  $("nb-users").textContent = a.total;
+  $("nb-musiques").textContent = a.totalTr;
+  $("nb-playlists").textContent = a.totalPl;
+  $("nb-suppressions").textContent = a.totalDel;
+  $("nb-admins").textContent = adminIds.size;
+}
+function openDrawer(uid) {
+  drawerUid = uid;
+  const enriched = enrich();
+  const u = enriched.find((x) => x.uid === uid);
+  if (!u) return;
+  $("drTitle").textContent = u.displayName || u.email || "Utilisateur";
+  document
+    .querySelectorAll(".dta")
+    .forEach((t, i) => t.classList.toggle("active", i === 0));
+  document
+    .querySelectorAll(".tp")
+    .forEach((p, i) => p.classList.toggle("active", i === 0));
+  fillDrawer(u);
+  $("dov").classList.add("open");
+  $("dr").classList.add("open");
+}
+function closeDrawer() {
+  $("dov").classList.remove("open");
+  $("dr").classList.remove("open");
+  drawerUid = null;
+}
+$("dov").addEventListener("click", closeDrawer);
+$("drClose").addEventListener("click", closeDrawer);
+document.querySelectorAll(".dta").forEach((t) => {
+  t.addEventListener("click", () => {
+    document
+      .querySelectorAll(".dta")
+      .forEach((x) => x.classList.remove("active"));
+    document
+      .querySelectorAll(".tp")
+      .forEach((x) => x.classList.remove("active"));
+    t.classList.add("active");
+    $("tp-" + t.dataset.tab)?.classList.add("active");
+  });
+});
+function fillDrawer(u) {
+  const isAdm = adminIds.has(u.uid);
+  const av = u.photoURL
+    ? `<img src="${u.photoURL}" referrerpolicy="no-referrer" alt=""/>`
+    : `${inits(u.displayName, u.email)}`;
+  $("tp-info").innerHTML =
+    `<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--s2);border-radius:var(--rl);border:1px solid var(--ln);margin-bottom:12px"><div class="av" style="width:48px;height:48px;font-size:.9rem;box-shadow:0 0 0 3px rgba(34,213,90,.2)">${av}</div><div><div style="font-size:.96rem;font-weight:700">${esc(u.displayName || "Utilisateur")}</div><div style="font-size:.74rem;color:var(--t3);font-family:var(--mono);margin-top:2px">${esc(u.email || "—")}</div><div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap"><span class="bd ${pvCls(u.providerId)}">${esc(pvLbl(u.providerId))}</span>${isAdm ? '<span class="bd r"><i class="fa-solid fa-user-shield"></i>Admin</span>' : ""}${u.isBlocked ? '<span class="bd a"><i class="fa-solid fa-ban"></i>Bloqué</span>' : ""}</div></div></div><div class="dstats"><div class="dst"><div class="dst-l">sign_ins</div><div class="dst-v">${u.signInCount || 0}</div></div><div class="dst"><div class="dst-l">playlists</div><div class="dst-v">${u.playlistsCount}</div></div><div class="dst"><div class="dst-l">supprimés</div><div class="dst-v" style="color:var(--rd)">${u.deletedCount}</div></div></div><div style="display:flex;flex-direction:column;gap:4px"><div class="ir"><span class="il">uid</span><span class="iv mono" style="font-size:.68rem">${esc(u.uid)}</span></div><div class="ir"><span class="il">created_at</span><span class="iv mono" style="font-size:.7rem">${esc(fmtD(u.createdAt))}</span></div><div class="ir"><span class="il">last_login</span><span class="iv mono" style="font-size:.7rem">${esc(fmtD(u.lastLoginAt))}</span></div><div class="ir"><span class="il">last_source</span><span class="iv mono" style="font-size:.7rem">${esc(u.lastLoginSource || "—")}</span></div></div>`;
+  $("tp-playlists").innerHTML = u.playlists?.length
+    ? `<div>${u.playlists
+        .map((pl) => {
+          const trs = Array.isArray(pl?.tracks) ? pl.tracks : [];
+          return `<div class="pli" style="margin-bottom:6px"><div class="plih" onclick="togglePl(this)"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:1rem">${pl.emoji || "🎵"}</span><div><div style="font-size:.81rem;font-weight:600">${esc(pl.name || "Playlist")}</div><div style="font-size:.67rem;color:var(--t3);font-family:var(--mono)">${trs.length} titre(s)</div></div></div><i class="fa-solid fa-chevron-down" style="color:var(--t3);font-size:.68rem;transition:var(--tr)"></i></div><div class="plt">${trs.map((t, i) => `<div class="pltr"><span class="pltn">${i + 1}</span><div class="plta">${t.cover || t.thumbnail ? `<img src="${esc(t.cover || t.thumbnail)}" alt="" onerror="this.style.display='none'"/>` : `<i class="fa-solid fa-music"></i>`}</div><div style="min-width:0"><div style="font-size:.78rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title || "—")}</div><div style="font-size:.67rem;color:var(--t3)">${esc(t.artist || t.channel || "—")}</div></div></div>`).join("") || `<div style="padding:9px 12px;color:var(--t3);font-size:.73rem;font-family:var(--mono)">Vide.</div>`}</div></div>`;
+        })
+        .join("")}</div>`
+    : `<div class="sbox"><i class="fa-solid fa-list-music"></i>Aucune playlist.</div>`;
+  const del = allDel[u.uid] || [];
+  $("tp-deleted").innerHTML = del.length
+    ? `<div style="font-size:.72rem;color:var(--t3);font-family:var(--mono);margin-bottom:10px">${del.length} suppression(s)</div>` +
+      [...del]
+        .sort(
+          (a, b) =>
+            (toDate(b.deletedAt)?.getTime() || 0) -
+            (toDate(a.deletedAt)?.getTime() || 0),
+        )
+        .map(
+          (d) =>
+            `<div class="de"><div class="dei"><i class="fa-solid fa-trash-can"></i></div><div style="min-width:0"><div class="det">${esc(d.title || "?")}</div><div class="dem">${esc(d.artist || "—")} · ${esc(d.playlistName || "—")}</div><div class="def">${esc(fmtD(d.deletedAt))}</div></div></div>`,
+        )
+        .join("")
+    : `<div class="sbox"><i class="fa-solid fa-trash-can"></i>Aucune suppression.</div>`;
+  $("tp-actions").innerHTML = !isAdm
+    ? `<div style="font-size:.76rem;color:var(--t3);font-family:var(--mono);padding:4px 0 12px">Actions irréversibles.</div><div class="dz"><div class="dz-t"><i class="fa-solid fa-triangle-exclamation"></i>Zone d'actions admin</div><button class="dzbtn blk" onclick="confirmBlock('${esc(u.uid)}','${esc(u.displayName || u.email)}',${u.isBlocked})"><i class="fa-solid ${u.isBlocked ? "fa-lock-open" : "fa-ban"}"></i><div><div>${u.isBlocked ? "Débloquer" : "Bloquer"}</div><div class="dz-d">${u.isBlocked ? "Restaurer l'accès" : "Empêcher la connexion sans supprimer les données"}</div></div></button><button class="dzbtn del" onclick="confirmDelete('${esc(u.uid)}','${esc(u.displayName || u.email)}')"><i class="fa-solid fa-trash-can"></i><div><div>Supprimer</div><div class="dz-d">Supprime users/{uid} et userData/{uid}. Irréversible.</div></div></button></div>`
+    : `<div style="padding:12px;background:var(--rdm);border:1px solid rgba(255,79,114,.2);border-radius:var(--r);font-size:.8rem;color:var(--rd)"><i class="fa-solid fa-user-shield"></i> Compte admin — actions désactivées.</div>`;
+}
+window.openDrawer = openDrawer;
+function openModal(title, msg, cls, cb) {
+  $("moTitle").textContent = title;
+  $("moMsg").textContent = msg;
+  $("moOk").className = "mb " + cls;
+  $("moOk").textContent =
+    cls === "cd" ? "Supprimer définitivement" : "Confirmer";
+  $("mov").classList.add("open");
+  $("moOk").onclick = () => {
+    $("mov").classList.remove("open");
+    cb();
+  };
+}
+$("moCancel").addEventListener("click", () =>
+  $("mov").classList.remove("open"),
+);
+$("mov").addEventListener("click", (e) => {
+  if (e.target === $("mov")) $("mov").classList.remove("open");
+});
+window.confirmBlock = function (uid, name, isBlocked) {
+  openModal(
+    isBlocked ? `Débloquer "${name}"` : `Bloquer "${name}"`,
+    isBlocked
+      ? `Restaurer l'accès à la plateforme.`
+      : `Empêcher la connexion. Données conservées.`,
+    "cb",
+    () => doBlock(uid, name, !isBlocked),
+  );
+};
+async function doBlock(uid, name, block) {
+  try {
+    if (block) {
+      await setDoc(doc(db, "blockedUsers", uid), {
+        uid,
+        blockedAt: serverTimestamp(),
+      });
+      blockedIds.add(uid);
+      toast(`🚫 ${name} bloqué.`, "warn");
+    } else {
+      await deleteDoc(doc(db, "blockedUsers", uid));
+      blockedIds.delete(uid);
+      toast(`✅ ${name} débloqué.`, "ok");
+    }
+    renderUsers();
+    if (drawerUid === uid) {
+      const enriched = enrich();
+      const u = enriched.find((x) => x.uid === uid);
+      if (u) fillDrawer(u);
+    }
+    renderSystem(agg(enrich()));
+  } catch (e) {
+    console.error(e);
+    toast("Erreur Firestore", "err");
+  }
+}
+window.confirmDelete = function (uid, name) {
+  openModal(
+    `Supprimer "${name}"`,
+    "Supprime les données Firestore. L'authentification Firebase reste active.",
+    "cd",
+    () => doDelete(uid, name),
+  );
+};
+async function doDelete(uid, name) {
+  try {
+    await deleteDoc(doc(db, "users", uid));
+    await deleteDoc(doc(db, "userData", uid)).catch(() => {});
+    allUsers = allUsers.filter((u) => u.uid !== uid);
+    allUD = allUD.filter((u) => u.uid !== uid);
+    delete allDel[uid];
+    if (drawerUid === uid) closeDrawer();
+    const enriched = enrich(),
+      a = agg(enriched);
+    updateBadges(enriched, a);
+    renderOverview(enriched, a);
+    renderUsers();
+    renderMusiques(enriched, a);
+    renderPlaylists();
+    renderSuppressions();
+    renderAdmins();
+    renderStats(enriched, a);
+    renderSystem(a);
+    toast(`🗑️ ${name} supprimé.`, "err");
+  } catch (e) {
+    console.error(e);
+    toast("Erreur suppression", "err");
+  }
+}
+const bcLabels = {
+  overview: "aperçu",
+  users: "utilisateurs",
+  musiques: "musiques",
+  playlists: "playlists",
+  suppressions: "suppressions",
+  admins: "administrateurs",
+  stats: "statistiques",
+  system: "système",
+};
+function navigate(pg) {
+  document
+    .querySelectorAll(".ni")
+    .forEach((n) => n.classList.toggle("active", n.dataset.page === pg));
+  document
+    .querySelectorAll(".page")
+    .forEach((p) => p.classList.remove("active"));
+  $("page-" + pg)?.classList.add("active");
+  $("bcPage").textContent = bcLabels[pg] || pg;
+  if (pg === "users") renderUsers();
+  if (pg === "playlists") renderPlaylists();
+  if (pg === "suppressions") renderSuppressions();
+  if (pg === "stats") {
+    const enriched = enrich(),
+      a = agg(enriched);
+    renderStats(enriched, a);
+  }
+  if (pg === "system") {
+    renderSystem(agg(enrich()));
+    renderAdmins();
+  }
+}
+document
+  .querySelectorAll(".ni[data-page]")
+  .forEach((n) => n.addEventListener("click", () => navigate(n.dataset.page)));
+$("uSearch").addEventListener("input", renderUsers);
+$("uSort").addEventListener("change", renderUsers);
+$("plSearch").addEventListener("input", renderPlaylists);
+$("supSearch").addEventListener("input", renderSuppressions);
+async function loadData() {
+  const [us, ud, adm, blk, del] = await Promise.all([
+    getDocs(collection(db, "users")),
+    getDocs(collection(db, "userData")),
+    getDocs(collection(db, "admins")),
+    getDocs(collection(db, "blockedUsers")).catch(() => ({ docs: [] })),
+    getDocs(collection(db, "deletedTracks")).catch(() => ({ docs: [] })),
+  ]);
+  allUsers = us.docs.map((d) => {
+    const x = d.data() || {};
+    return {
+      uid: d.id,
+      email: x.email || "",
+      displayName: x.displayName || "",
+      photoURL: x.photoURL || "",
+      providerId: x.providerId || "",
+      signInCount: Number(x.signInCount || 0),
+      lastLoginAt: x.lastLoginAt || null,
+      createdAt: x.createdAt || null,
+      lastLoginSource: x.lastLoginSource || "",
+    };
+  });
+  allUD = ud.docs.map((d) => {
+    const x = d.data() || {};
+    return {
+      uid: d.id,
+      playlists: Array.isArray(x.playlists) ? x.playlists : [],
+    };
+  });
+  adminIds = new Set(adm.docs.map((d) => d.id));
+  blockedIds = new Set(blk.docs.map((d) => d.id));
+  allDel = {};
+  del.docs.forEach((d) => {
+    const x = d.data() || {};
+    const uid = x.uid || d.id;
+    if (!allDel[uid]) allDel[uid] = [];
+    if (Array.isArray(x.tracks)) {
+      x.tracks.forEach((t) => {
+        if (t && (t.title || t.artist)) allDel[uid].push(t);
+      });
+    } else if (x.title || x.artist) {
+      allDel[uid].push(x);
+    }
+  });
+}
+const setSync = () => {
+  const t = new Date().toLocaleString("fr-FR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+  $("syncT").textContent = t;
+};
+async function refresh() {
+  $("uState").classList.remove("hidden");
+  $("uTable").classList.add("hidden");
+  $("uState").innerHTML =
+    '<i class="fa-solid fa-database"></i><span class="spin"></span>Synchronisation…';
+  $("uNotice").classList.add("hidden");
+  try {
+    await loadData();
+    setSync();
+    const enriched = enrich(),
+      a = agg(enriched);
+    updateBadges(enriched, a);
+    renderOverview(enriched, a);
+    renderUsers();
+    renderMusiques(enriched, a);
+    renderPlaylists();
+    renderSuppressions();
+    renderAdmins();
+    renderStats(enriched, a);
+    renderSystem(a);
+  } catch (e) {
+    console.error(e);
+    $("uState").classList.remove("hidden");
+    $("uTable").classList.add("hidden");
+    $("uState").innerHTML =
+      '<i class="fa-solid fa-triangle-exclamation"></i>Erreur de chargement.';
+    $("uNotice").classList.remove("hidden");
+  }
+}
+$("refreshBtn").addEventListener("click", refresh);
+$("refreshBtnTop").addEventListener("click", refresh);
+$("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.href = "index.html";
+});
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "index.html";
+    return;
+  }
+  $("logoutBtn").classList.remove("hidden");
+  const name = user.displayName || user.email || "Admin",
+    prenom = name.split(" ")[0];
+  $("sbName").textContent = prenom;
+  if (user.photoURL)
+    $("sbAva").innerHTML =
+      `<img src="${user.photoURL}" referrerpolicy="no-referrer" alt=""/>`;
+  else $("sbAva").textContent = prenom.slice(0, 2).toUpperCase();
+  try {
+    const ok = await getDoc(doc(db, "admins", user.uid));
+    if (!ok.exists()) {
+      await signOut(auth);
+      window.location.href = "index.html";
+      return;
+    }
+    await refresh();
+  } catch (e) {
+    console.error(e);
+    $("uState").innerHTML =
+      '<i class="fa-solid fa-lock"></i>Droits insuffisants.';
+    $("uNotice").classList.remove("hidden");
+  }
+});
+</script>
+</body>
+</html>

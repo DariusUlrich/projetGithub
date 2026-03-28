@@ -1,0 +1,2955 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>DariusMusic Admin Dashboard</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0c'/%3E%3Cpath d='M18 42V22h6l8 10 8-10h6v20h-6V31l-8 9-8-9v11z' fill='%231db954'/%3E%3C/svg%3E"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+        <style>
+            :root {
+                --bg: #090909;
+                --bg-2: #111;
+                --bg-3: #171717;
+                --bg-4: #1e1e1e;
+                --card: #141414;
+                --card-2: #1b1b1b;
+                --line: rgba(255, 255, 255, 0.08);
+                --line-2: rgba(255, 255, 255, 0.13);
+                --text: #f5f5f5;
+                --muted: #a1a1aa;
+                --muted-2: #737373;
+                --green: #1db954;
+                --green-soft: rgba(29, 185, 84, 0.12);
+                --red: #ff5d79;
+                --red-soft: rgba(255, 93, 121, 0.13);
+                --blue: #3b82f6;
+                --blue-soft: rgba(59, 130, 246, 0.14);
+                --amber: #f59e0b;
+                --amber-soft: rgba(245, 158, 11, 0.14);
+                --purple: #8b5cf6;
+                --purple-soft: rgba(139, 92, 246, 0.14);
+                --cyan: #22d3ee;
+                --cyan-soft: rgba(34, 211, 238, 0.12);
+                --radius: 18px;
+                --pill: 999px;
+                --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+                --trans: all 0.18s ease;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                min-height: 100%;
+            }
+            body {
+                font-family: "Inter", sans-serif;
+                color: var(--text);
+                background:
+                    radial-gradient(
+                        circle at top left,
+                        rgba(29, 185, 84, 0.08),
+                        transparent 24%
+                    ),
+                    radial-gradient(
+                        circle at top right,
+                        rgba(59, 130, 246, 0.08),
+                        transparent 22%
+                    ),
+                    linear-gradient(180deg, #090909 0%, #0d0d0d 100%);
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+            button,
+            input,
+            select {
+                font: inherit;
+            }
+            button {
+                border: none;
+                background: none;
+                color: inherit;
+                cursor: pointer;
+            }
+            img {
+                display: block;
+            }
+
+            .wrap {
+                width: min(1540px, calc(100vw - 26px));
+                margin: 0 auto;
+                padding: 18px 0 28px;
+            }
+
+            .shell {
+                display: grid;
+                grid-template-columns: 290px minmax(0, 1fr);
+                gap: 18px;
+            }
+
+            .sidebar {
+                position: sticky;
+                top: 18px;
+                align-self: start;
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(255, 255, 255, 0.02),
+                        rgba(255, 255, 255, 0.01)
+                    ),
+                    var(--card);
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                box-shadow: var(--shadow);
+                overflow: hidden;
+            }
+
+            .brand-box {
+                padding: 22px 20px 18px;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .brand-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #1db954, #0f7b37);
+                color: #000;
+                font-size: 1.1rem;
+                font-weight: 800;
+            }
+
+            .brand-copy h1 {
+                font-size: 1.08rem;
+                font-weight: 800;
+                line-height: 1.1;
+            }
+
+            .brand-copy p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.84rem;
+            }
+
+            .user-box {
+                margin-top: 18px;
+                padding: 14px;
+                border-radius: 18px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .user-box .label {
+                color: var(--muted-2);
+                font-size: 0.72rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .user-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-top: 10px;
+            }
+
+            .avatar {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #1db954, #0d7a38);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-weight: 800;
+                font-size: 0.82rem;
+                overflow: hidden;
+                flex-shrink: 0;
+            }
+
+            .avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .user-meta {
+                min-width: 0;
+                flex: 1;
+            }
+            .user-name {
+                font-size: 0.9rem;
+                font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .user-role {
+                margin-top: 3px;
+                color: #9be7b7;
+                font-size: 0.79rem;
+            }
+
+            .nav {
+                padding: 14px;
+            }
+
+            .nav-label {
+                padding: 10px 8px 8px;
+                color: var(--muted-2);
+                font-size: 0.72rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+
+            .nav-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 11px 12px;
+                border-radius: 14px;
+                color: var(--muted);
+                transition: var(--trans);
+                margin-bottom: 4px;
+            }
+
+            .nav-link i {
+                width: 18px;
+                text-align: center;
+            }
+
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.05);
+                color: var(--text);
+            }
+
+            .nav-link.active {
+                background: var(--green-soft);
+                color: #b7f5cb;
+                border: 1px solid rgba(29, 185, 84, 0.18);
+            }
+
+            .side-actions {
+                padding: 0 14px 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 11px 15px;
+                border-radius: var(--pill);
+                transition: var(--trans);
+            }
+
+            .btn.secondary {
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid var(--line);
+            }
+
+            .btn.secondary:hover {
+                background: rgba(255, 255, 255, 0.09);
+            }
+
+            .btn.primary {
+                background: var(--text);
+                color: #000;
+                font-weight: 700;
+            }
+
+            .btn.primary:hover {
+                background: #e8e8e8;
+                transform: translateY(-1px);
+            }
+
+            .btn.danger {
+                background: var(--red-soft);
+                color: #ffd0d9;
+                border: 1px solid rgba(255, 95, 122, 0.18);
+            }
+
+            .btn.danger:hover {
+                background: rgba(255, 95, 122, 0.18);
+            }
+
+            .btn.warning {
+                background: var(--amber-soft);
+                color: #ffe0aa;
+                border: 1px solid rgba(245, 158, 11, 0.18);
+            }
+
+            .btn.warning:hover {
+                background: rgba(245, 158, 11, 0.2);
+            }
+
+            .main {
+                min-width: 0;
+            }
+
+            .topbar {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                margin-bottom: 18px;
+                padding: 20px 22px;
+                background: rgba(18, 18, 18, 0.92);
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                box-shadow: var(--shadow);
+            }
+
+            .breadcrumb {
+                color: var(--muted);
+                font-size: 0.84rem;
+            }
+
+            .page-title {
+                margin-top: 8px;
+                font-size: 1.45rem;
+                font-weight: 800;
+                letter-spacing: -0.04em;
+            }
+
+            .page-sub {
+                margin-top: 6px;
+                color: var(--muted);
+                font-size: 0.92rem;
+            }
+
+            .top-controls {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 16px;
+            }
+
+            .card {
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(255, 255, 255, 0.02),
+                        rgba(255, 255, 255, 0.01)
+                    ),
+                    var(--card);
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                box-shadow: var(--shadow);
+            }
+
+            .card.pad {
+                padding: 20px;
+            }
+
+            .kpi {
+                grid-column: span 3;
+                padding: 20px;
+            }
+
+            .kpi-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 14px;
+            }
+
+            .kpi-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.06);
+            }
+
+            .kpi h3 {
+                color: var(--muted);
+                font-size: 0.84rem;
+                font-weight: 600;
+            }
+
+            .kpi .value {
+                margin-top: 6px;
+                font-size: 1.95rem;
+                font-weight: 800;
+                letter-spacing: -0.05em;
+            }
+
+            .kpi .sub {
+                margin-top: 8px;
+                color: var(--muted-2);
+                font-size: 0.82rem;
+            }
+
+            .section {
+                grid-column: span 12;
+            }
+            .section.two-thirds {
+                grid-column: span 8;
+            }
+            .section.one-third {
+                grid-column: span 4;
+            }
+
+            .section-title {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 14px;
+                margin-bottom: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 1.03rem;
+                font-weight: 800;
+            }
+
+            .section-title p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.88rem;
+            }
+
+            .controls {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .search {
+                position: relative;
+                min-width: 260px;
+                flex: 1;
+            }
+
+            .search i {
+                position: absolute;
+                left: 13px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--muted-2);
+                font-size: 0.84rem;
+            }
+
+            .search input {
+                width: 100%;
+                background: var(--bg-3);
+                color: var(--text);
+                border: 1px solid var(--line);
+                border-radius: var(--pill);
+                padding: 11px 14px 11px 38px;
+                outline: none;
+            }
+
+            .search input:focus {
+                border-color: var(--line-2);
+            }
+
+            .select {
+                background: var(--bg-3);
+                color: var(--text);
+                border: 1px solid var(--line);
+                border-radius: var(--pill);
+                padding: 11px 14px;
+                outline: none;
+            }
+
+            .table-wrap {
+                overflow: auto;
+                border: 1px solid var(--line);
+                border-radius: 18px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                min-width: 1360px;
+            }
+
+            thead th {
+                text-align: left;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--muted-2);
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--line);
+                background: rgba(255, 255, 255, 0.02);
+                position: sticky;
+                top: 0;
+                z-index: 1;
+            }
+
+            tbody td {
+                padding: 15px 16px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                vertical-align: top;
+            }
+
+            tbody tr {
+                transition: var(--trans);
+            }
+            tbody tr:hover {
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .user-cell {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                min-width: 260px;
+            }
+
+            .user-meta-main {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .user-meta-main .name {
+                font-weight: 700;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .user-meta-main .email {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.83rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .user-meta-main .uid {
+                margin-top: 5px;
+                color: var(--muted-2);
+                font-size: 0.75rem;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            }
+
+            .tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 7px 11px;
+                border-radius: var(--pill);
+                font-size: 0.76rem;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .tag.green {
+                background: var(--green-soft);
+                color: #aef1c5;
+            }
+            .tag.blue {
+                background: var(--blue-soft);
+                color: #cfe1ff;
+            }
+            .tag.red {
+                background: var(--red-soft);
+                color: #ffd0d9;
+            }
+            .tag.gray {
+                background: rgba(255, 255, 255, 0.06);
+                color: #ddd;
+            }
+            .tag.amber {
+                background: var(--amber-soft);
+                color: #ffd99a;
+            }
+            .tag.purple {
+                background: var(--purple-soft);
+                color: #decbff;
+            }
+            .tag.cyan {
+                background: var(--cyan-soft);
+                color: #baf5ff;
+            }
+
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .chip {
+                padding: 6px 10px;
+                border-radius: var(--pill);
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                font-size: 0.77rem;
+                color: #e6e6e6;
+            }
+
+            .mono {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 0.82rem;
+            }
+
+            .empty-box {
+                padding: 18px;
+                border: 1px dashed rgba(255, 255, 255, 0.12);
+                border-radius: 16px;
+                color: var(--muted);
+                text-align: center;
+                background: rgba(255, 255, 255, 0.02);
+            }
+
+            .list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .list-item {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 14px 15px;
+                background: var(--card-2);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 16px;
+            }
+
+            .list-item h4 {
+                font-size: 0.9rem;
+                font-weight: 700;
+            }
+
+            .list-item p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.82rem;
+                line-height: 1.45;
+            }
+
+            .list-item .value {
+                font-weight: 800;
+                white-space: nowrap;
+            }
+
+            .mini-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .mini-stat {
+                padding: 16px;
+                border-radius: 18px;
+                background: var(--card-2);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .mini-stat .label {
+                color: var(--muted);
+                font-size: 0.82rem;
+            }
+
+            .mini-stat .val {
+                margin-top: 10px;
+                font-size: 1.35rem;
+                font-weight: 800;
+            }
+
+            .chart-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .chart-card {
+                padding: 18px;
+                border-radius: 18px;
+                background: var(--card-2);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .chart-head {
+                margin-bottom: 14px;
+            }
+
+            .chart-head h3 {
+                font-size: 0.96rem;
+                font-weight: 800;
+            }
+
+            .chart-head p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.82rem;
+            }
+
+            .chart-wrap {
+                position: relative;
+                height: 280px;
+            }
+
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .action-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 8px 12px;
+                border-radius: var(--pill);
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                transition: var(--trans);
+                font-size: 0.78rem;
+                white-space: nowrap;
+            }
+
+            .action-btn:hover {
+                background: rgba(255, 255, 255, 0.09);
+            }
+
+            .action-btn.block {
+                background: var(--amber-soft);
+                color: #ffe0aa;
+                border-color: rgba(245, 158, 11, 0.18);
+            }
+
+            .action-btn.block:hover {
+                background: rgba(245, 158, 11, 0.2);
+            }
+
+            .action-btn.unblock {
+                background: var(--green-soft);
+                color: #c7f9d6;
+                border-color: rgba(29, 185, 84, 0.18);
+            }
+
+            .action-btn.unblock:hover {
+                background: rgba(29, 185, 84, 0.2);
+            }
+
+            .action-btn.purge {
+                background: var(--red-soft);
+                color: #ffd0d9;
+                border-color: rgba(255, 95, 122, 0.18);
+            }
+
+            .action-btn.purge:hover {
+                background: rgba(255, 95, 122, 0.2);
+            }
+
+            .notice {
+                margin-top: 16px;
+                padding: 14px 16px;
+                border-radius: 14px;
+                border: 1px solid rgba(245, 158, 11, 0.22);
+                background: rgba(245, 158, 11, 0.08);
+                color: #ffdca3;
+                font-size: 0.85rem;
+                line-height: 1.55;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            .modal-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.78);
+                backdrop-filter: blur(6px);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                z-index: 999;
+            }
+
+            .modal-backdrop.open {
+                display: flex;
+            }
+
+            .modal {
+                width: min(1100px, 96vw);
+                max-height: 90vh;
+                overflow: auto;
+                background:
+                    linear-gradient(
+                        180deg,
+                        rgba(255, 255, 255, 0.03),
+                        rgba(255, 255, 255, 0.01)
+                    ),
+                    var(--bg-2);
+                border: 1px solid var(--line-2);
+                border-radius: 22px;
+                box-shadow: var(--shadow);
+            }
+
+            .modal-head {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 20px 22px;
+                background: rgba(17, 17, 17, 0.96);
+                border-bottom: 1px solid var(--line);
+            }
+
+            .modal-body {
+                padding: 20px 22px 24px;
+            }
+
+            .close-btn {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .close-btn:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .detail-grid {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 16px;
+            }
+
+            .detail-card {
+                grid-column: span 12;
+                padding: 18px;
+                border-radius: 18px;
+                background: var(--card-2);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .detail-card.half {
+                grid-column: span 6;
+            }
+
+            .detail-card h3 {
+                font-size: 0.96rem;
+                font-weight: 800;
+                margin-bottom: 12px;
+            }
+
+            .detail-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .detail-item {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 14px;
+                padding: 12px 13px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .detail-item strong {
+                font-size: 0.88rem;
+            }
+            .detail-item p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+
+            .deleted-track {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 12px;
+                align-items: flex-start;
+                padding: 12px 13px;
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .deleted-track h4 {
+                font-size: 0.88rem;
+                font-weight: 700;
+            }
+
+            .deleted-track p {
+                margin-top: 4px;
+                color: var(--muted);
+                font-size: 0.8rem;
+                line-height: 1.45;
+            }
+
+            @media (max-width: 1280px) {
+                .shell {
+                    grid-template-columns: 1fr;
+                }
+                .sidebar {
+                    position: static;
+                }
+                .kpi {
+                    grid-column: span 6;
+                }
+                .section.two-thirds,
+                .section.one-third {
+                    grid-column: span 12;
+                }
+            }
+
+            @media (max-width: 900px) {
+                .chart-grid {
+                    grid-template-columns: 1fr;
+                }
+                .detail-card.half {
+                    grid-column: span 12;
+                }
+            }
+
+            @media (max-width: 760px) {
+                .wrap {
+                    width: min(100vw - 18px, 1540px);
+                }
+                .topbar {
+                    padding: 18px;
+                }
+                .kpi {
+                    grid-column: span 12;
+                }
+                .controls {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                .search {
+                    min-width: 0;
+                }
+                .mini-grid {
+                    grid-template-columns: 1fr;
+                }
+                .page-title {
+                    font-size: 1.2rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <div class="shell">
+                <aside class="sidebar">
+                    <div class="brand-box">
+                        <div class="brand">
+                            <div class="brand-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="brand-copy">
+                                <h1>DariusMusic</h1>
+                                <p>Administration</p>
+                            </div>
+                        </div>
+
+                        <div class="user-box">
+                            <div class="label">Principal</div>
+                            <div class="user-row">
+                                <div class="avatar" id="currentAdminAvatar">
+                                    DM
+                                </div>
+                                <div class="user-meta">
+                                    <div
+                                        class="user-name"
+                                        id="currentAdminName"
+                                    >
+                                        Admin
+                                    </div>
+                                    <div
+                                        class="user-role"
+                                        id="currentAdminRole"
+                                    >
+                                        Super Admin
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="nav">
+                        <div class="nav-label">Dashboard</div>
+                        <a class="nav-link active" href="#section-dashboard"
+                            ><i class="fa-solid fa-chart-line"></i
+                            ><span>Dashboard</span></a
+                        >
+                        <a class="nav-link" href="#section-users"
+                            ><i class="fa-solid fa-users"></i
+                            ><span>Utilisateurs</span></a
+                        >
+                        <a class="nav-link" href="#section-music"
+                            ><i class="fa-solid fa-music"></i
+                            ><span>Musiques</span></a
+                        >
+                        <a class="nav-link" href="#section-system"
+                            ><i class="fa-solid fa-server"></i
+                            ><span>Système</span></a
+                        >
+                        <a class="nav-link" href="#section-admins"
+                            ><i class="fa-solid fa-user-shield"></i
+                            ><span>Admins</span></a
+                        >
+                        <a class="nav-link" href="#section-stats"
+                            ><i class="fa-solid fa-chart-pie"></i
+                            ><span>Statistiques</span></a
+                        >
+                    </nav>
+
+                    <div class="side-actions">
+                        <a class="btn secondary" href="index.html"
+                            ><i class="fa-solid fa-arrow-left"></i>Retour au
+                            site</a
+                        >
+                        <button class="btn secondary" id="refreshBtn">
+                            <i class="fa-solid fa-rotate"></i>Actualiser
+                        </button>
+                        <button class="btn danger hidden" id="logoutBtn">
+                            <i class="fa-solid fa-right-from-bracket"></i
+                            >Déconnexion
+                        </button>
+                    </div>
+                </aside>
+
+                <main class="main">
+                    <div class="topbar">
+                        <div>
+                            <div class="breadcrumb">
+                                Dashboard / Utilisateurs
+                            </div>
+                            <div class="page-title">
+                                Refonte complète du panneau d’administration
+                            </div>
+                            <div class="page-sub">
+                                Graphiques visuels, détail utilisateur, blocage,
+                                purge et historique des suppressions de
+                                musiques.
+                            </div>
+                        </div>
+                        <div class="top-controls">
+                            <button class="btn secondary" id="refreshBtnTop">
+                                <i class="fa-solid fa-rotate"></i>Actualiser
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid" id="section-dashboard">
+                        <div class="card kpi">
+                            <div class="kpi-top">
+                                <div>
+                                    <h3>Utilisateurs inscrits</h3>
+                                    <div class="value" id="totalUsers">0</div>
+                                </div>
+                                <div class="kpi-icon">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="sub">Profils dans Firestore</div>
+                        </div>
+
+                        <div class="card kpi">
+                            <div class="kpi-top">
+                                <div>
+                                    <h3>Connexions totales</h3>
+                                    <div class="value" id="totalSignIns">0</div>
+                                </div>
+                                <div class="kpi-icon">
+                                    <i class="fa-solid fa-right-to-bracket"></i>
+                                </div>
+                            </div>
+                            <div class="sub">Somme de tous les accès</div>
+                        </div>
+
+                        <div class="card kpi">
+                            <div class="kpi-top">
+                                <div>
+                                    <h3>Actifs aujourd’hui</h3>
+                                    <div class="value" id="activeToday">0</div>
+                                </div>
+                                <div class="kpi-icon">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div class="sub">Vus aujourd’hui</div>
+                        </div>
+
+                        <div class="card kpi">
+                            <div class="kpi-top">
+                                <div>
+                                    <h3>Admins</h3>
+                                    <div class="value" id="adminCount">0</div>
+                                </div>
+                                <div class="kpi-icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                            </div>
+                            <div class="sub">Collection admins</div>
+                        </div>
+
+                        <section class="section two-thirds">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Graphiques visuels</h2>
+                                        <p>
+                                            Vue instantanée des connexions,
+                                            providers, playlists et activité.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="chart-grid">
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Répartition des providers</h3>
+                                            <p>
+                                                Google, email / mot de passe et
+                                                autres.
+                                            </p>
+                                        </div>
+                                        <div class="chart-wrap">
+                                            <canvas
+                                                id="providersChart"
+                                            ></canvas>
+                                        </div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>
+                                                Utilisateurs les plus actifs
+                                            </h3>
+                                            <p>
+                                                Nombre total de connexions par
+                                                utilisateur.
+                                            </p>
+                                        </div>
+                                        <div class="chart-wrap">
+                                            <canvas id="signInsChart"></canvas>
+                                        </div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Playlists par utilisateur</h3>
+                                            <p>
+                                                Combien de playlists chaque
+                                                compte a créées.
+                                            </p>
+                                        </div>
+                                        <div class="chart-wrap">
+                                            <canvas
+                                                id="playlistsChart"
+                                            ></canvas>
+                                        </div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Top artistes</h3>
+                                            <p>
+                                                Artistes les plus présents dans
+                                                toutes les playlists.
+                                            </p>
+                                        </div>
+                                        <div class="chart-wrap">
+                                            <canvas id="artistsChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section one-third">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Résumé</h2>
+                                        <p>Informations rapides</p>
+                                    </div>
+                                </div>
+
+                                <div class="list">
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Compte connecté</h4>
+                                            <p>
+                                                Admin actuellement authentifié
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="value"
+                                            id="currentAdminLabel"
+                                        >
+                                            —
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Mise à jour</h4>
+                                            <p>Dernier rafraîchissement</p>
+                                        </div>
+                                        <div
+                                            class="value"
+                                            id="lastRefreshLabel"
+                                        >
+                                            —
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Provider dominant</h4>
+                                            <p>
+                                                Méthode de connexion la plus
+                                                utilisée
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="value"
+                                            id="topProviderLabel"
+                                        >
+                                            —
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Moy. connexions</h4>
+                                            <p>
+                                                Connexions moyennes par
+                                                utilisateur
+                                            </p>
+                                        </div>
+                                        <div class="value" id="avgSignInsLabel">
+                                            —
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Musiques supprimées</h4>
+                                            <p>
+                                                Total enregistré par le journal
+                                                admin
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="value"
+                                            id="deletedTracksCount"
+                                        >
+                                            0
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Utilisateurs bloqués</h4>
+                                            <p>
+                                                Blocage logique côté application
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="value"
+                                            id="blockedUsersCount"
+                                        >
+                                            0
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Collections Firestore</h4>
+                                            <p>Profils</p>
+                                        </div>
+                                        <div class="value mono">
+                                            users/{uid}
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Autorisations</h4>
+                                            <p>Admins</p>
+                                        </div>
+                                        <div class="value mono">
+                                            admins/{uid}
+                                        </div>
+                                    </div>
+
+                                    <div class="list-item">
+                                        <div>
+                                            <h4>Audit</h4>
+                                            <p>
+                                                Événements de suppression /
+                                                modération
+                                            </p>
+                                        </div>
+                                        <div class="value mono">
+                                            userEvents/{eventId}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section" id="section-users">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Utilisateurs</h2>
+                                        <p>
+                                            Comptes connectés, playlists,
+                                            artistes et actions
+                                            d’administration.
+                                        </p>
+                                    </div>
+                                    <div class="controls">
+                                        <div class="search">
+                                            <i
+                                                class="fa-solid fa-magnifying-glass"
+                                            ></i>
+                                            <input
+                                                id="searchInput"
+                                                type="search"
+                                                placeholder="Nom, email, provider, artiste, playlist…"
+                                            />
+                                        </div>
+                                        <select class="select" id="sortSelect">
+                                            <option value="lastLoginAt-desc">
+                                                Dernière connexion ↓
+                                            </option>
+                                            <option value="createdAt-desc">
+                                                Inscription ↓
+                                            </option>
+                                            <option value="signInCount-desc">
+                                                Connexions ↓
+                                            </option>
+                                            <option value="displayName-asc">
+                                                Nom A → Z
+                                            </option>
+                                            <option value="email-asc">
+                                                Email A → Z
+                                            </option>
+                                            <option value="playlistsCount-desc">
+                                                Playlists ↓
+                                            </option>
+                                            <option value="tracksCount-desc">
+                                                Titres ↓
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="tableState" class="empty-box">
+                                    Chargement des données…
+                                </div>
+
+                                <div class="table-wrap hidden" id="tableWrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Utilisateur</th>
+                                                <th>Provider</th>
+                                                <th>Connexions</th>
+                                                <th>Dernière connexion</th>
+                                                <th>Playlists</th>
+                                                <th>Artistes des playlists</th>
+                                                <th>Statut</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTableBody"></tbody>
+                                    </table>
+                                </div>
+
+                                <div class="notice hidden" id="rulesNotice">
+                                    <strong>Accès refusé.</strong>
+                                    Vérifiez vos règles Firestore et la
+                                    collection <span class="mono">admins</span>.
+                                    Le compte connecté doit avoir un document
+                                    dans <span class="mono">admins/{uid}</span>.
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section two-thirds" id="section-music">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Musiques</h2>
+                                        <p>
+                                            Analyse globale des playlists,
+                                            titres sauvegardés et artistes.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="mini-grid"
+                                    style="margin-bottom: 16px"
+                                >
+                                    <div class="mini-stat">
+                                        <div class="label">
+                                            Playlists totales
+                                        </div>
+                                        <div class="val" id="totalPlaylists">
+                                            0
+                                        </div>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <div class="label">
+                                            Titres sauvegardés
+                                        </div>
+                                        <div class="val" id="totalTracks">
+                                            0
+                                        </div>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <div class="label">
+                                            Artistes uniques
+                                        </div>
+                                        <div class="val" id="uniqueArtists">
+                                            0
+                                        </div>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <div class="label">
+                                            Titres moyens / utilisateur
+                                        </div>
+                                        <div class="val" id="avgTracksPerUser">
+                                            0
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="chart-grid">
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Top artistes</h3>
+                                            <p>
+                                                Ceux qui reviennent le plus
+                                                souvent dans les playlists.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="topArtistsList"
+                                        ></div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Titres populaires</h3>
+                                            <p>
+                                                Les morceaux les plus
+                                                sauvegardés.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="topTracksList"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="section one-third" id="section-system">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Système</h2>
+                                        <p>État logique du panneau</p>
+                                    </div>
+                                </div>
+                                <div class="list" id="systemList"></div>
+                            </div>
+                        </section>
+
+                        <section class="section one-third" id="section-admins">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Admins</h2>
+                                        <p>
+                                            Comptes autorisés à voir le panneau
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="list" id="adminsList"></div>
+                            </div>
+                        </section>
+
+                        <section class="section two-thirds" id="section-stats">
+                            <div class="card pad">
+                                <div class="section-title">
+                                    <div>
+                                        <h2>Statistiques</h2>
+                                        <p>
+                                            Répartition des providers, sources
+                                            de connexion et activité récente.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="chart-grid">
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Providers</h3>
+                                            <p>
+                                                Répartition des méthodes de
+                                                connexion.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="providersList"
+                                        ></div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Sources</h3>
+                                            <p>
+                                                Origine des dernières
+                                                connexions.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="sourcesList"
+                                        ></div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Activité récente</h3>
+                                            <p>
+                                                Derniers comptes vus sur la
+                                                plateforme.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="recentLoginsList"
+                                        ></div>
+                                    </div>
+
+                                    <div class="chart-card">
+                                        <div class="chart-head">
+                                            <h3>Musiques supprimées</h3>
+                                            <p>
+                                                Historique des retraits /
+                                                suppressions enregistrés.
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="list"
+                                            id="deletedTracksList"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <div class="modal-backdrop" id="userDetailModal">
+            <div class="modal">
+                <div class="modal-head">
+                    <div>
+                        <div class="breadcrumb">
+                            Utilisateur / Détail complet
+                        </div>
+                        <div
+                            class="page-title"
+                            style="font-size: 1.18rem"
+                            id="detailTitle"
+                        >
+                            Détail utilisateur
+                        </div>
+                        <div class="page-sub" id="detailSubtitle">
+                            Playlists, titres, artistes et historique des
+                            suppressions
+                        </div>
+                    </div>
+                    <button class="close-btn" id="closeDetailBtn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="detail-grid">
+                        <div class="detail-card half">
+                            <h3>Informations du compte</h3>
+                            <div class="detail-list" id="detailIdentity"></div>
+                        </div>
+
+                        <div class="detail-card half">
+                            <h3>Résumé du compte</h3>
+                            <div class="detail-list" id="detailSummary"></div>
+                        </div>
+
+                        <div class="detail-card">
+                            <h3>Playlists complètes</h3>
+                            <div class="detail-list" id="detailPlaylists"></div>
+                        </div>
+
+                        <div class="detail-card">
+                            <h3>Musiques supprimées / retirées</h3>
+                            <div
+                                class="detail-list"
+                                id="detailDeletedTracks"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+            import {
+                getAuth,
+                onAuthStateChanged,
+                signOut,
+            } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+            import {
+                getFirestore,
+                collection,
+                getDocs,
+                doc,
+                getDoc,
+                setDoc,
+                updateDoc,
+                addDoc,
+                serverTimestamp,
+                deleteDoc,
+                query,
+                orderBy,
+                limit,
+            } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyBWR1g_AqlJ09y0Cystr3CdsiyVV2peAc0",
+                authDomain: "projet-lecteur-audio.firebaseapp.com",
+                projectId: "projet-lecteur-audio",
+                storageBucket: "projet-lecteur-audio.firebasestorage.app",
+                messagingSenderId: "483734567506",
+                appId: "1:483734567506:web:4a501ab48581eb7a7b7d8b",
+            };
+
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+
+            const $ = (id) => document.getElementById(id);
+
+            let allUsers = [];
+            let allUserData = [];
+            let allEvents = [];
+            let adminIds = new Set();
+            let currentAdmin = null;
+            let chartRefs = {};
+            let currentDetailUser = null;
+
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+            }
+
+            function initialsFrom(name, email) {
+                const src = (name || email || "U").trim();
+                const parts = src.split(/\s+/).filter(Boolean);
+                if (parts.length >= 2)
+                    return (parts[0][0] + parts[1][0]).toUpperCase();
+                return src.slice(0, 2).toUpperCase();
+            }
+
+            function toDateValue(v) {
+                if (!v) return null;
+                if (typeof v?.toDate === "function") return v.toDate();
+                if (v instanceof Date) return v;
+                if (typeof v === "string" || typeof v === "number") {
+                    const d = new Date(v);
+                    return Number.isNaN(d.getTime()) ? null : d;
+                }
+                return null;
+            }
+
+            function formatDate(v) {
+                const d = toDateValue(v);
+                if (!d) return "—";
+                return d.toLocaleString("fr-FR", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                });
+            }
+
+            function isToday(v) {
+                const d = toDateValue(v);
+                if (!d) return false;
+                const now = new Date();
+                return (
+                    d.getDate() === now.getDate() &&
+                    d.getMonth() === now.getMonth() &&
+                    d.getFullYear() === now.getFullYear()
+                );
+            }
+
+            function providerLabel(providerId) {
+                if (!providerId) return "—";
+                if (providerId.includes("google")) return "Google";
+                if (providerId.includes("password"))
+                    return "Email / mot de passe";
+                return providerId;
+            }
+
+            function providerTagClass(providerId) {
+                if (!providerId) return "gray";
+                if (providerId.includes("google")) return "blue";
+                if (providerId.includes("password")) return "green";
+                return "gray";
+            }
+
+            function clonePlaylists(list) {
+                return (list || []).map((pl) => ({
+                    ...pl,
+                    tracks: Array.isArray(pl?.tracks)
+                        ? pl.tracks.map((t) => ({ ...t }))
+                        : [],
+                }));
+            }
+
+            function normalizeUserDataMap() {
+                const map = new Map();
+                allUserData.forEach((entry) => map.set(entry.uid, entry));
+                return map;
+            }
+
+            function getUserEvents(uid) {
+                return allEvents
+                    .filter((e) => e.userId === uid)
+                    .sort(
+                        (a, b) =>
+                            (toDateValue(b.createdAt)?.getTime() || 0) -
+                            (toDateValue(a.createdAt)?.getTime() || 0),
+                    );
+            }
+
+            function getUserArtists(entry) {
+                const artists = new Map();
+                const tracks = [];
+                const playlists = Array.isArray(entry?.playlists)
+                    ? entry.playlists
+                    : [];
+
+                playlists.forEach((pl) => {
+                    const plTracks = Array.isArray(pl?.tracks) ? pl.tracks : [];
+                    plTracks.forEach((track) => {
+                        const artist = String(
+                            track?.artist || track?.channel || "Inconnu",
+                        ).trim();
+                        const title = String(track?.title || "Titre").trim();
+                        tracks.push({
+                            artist,
+                            title,
+                            playlist: String(pl?.name || "Playlist").trim(),
+                            raw: { ...track },
+                        });
+                        artists.set(artist, (artists.get(artist) || 0) + 1);
+                    });
+                });
+
+                const topArtists = [...artists.entries()]
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([name]) => name);
+
+                return { artists, topArtists, tracks };
+            }
+
+            function enrichUsers() {
+                const dataMap = normalizeUserDataMap();
+                return allUsers.map((user) => {
+                    const userData = dataMap.get(user.uid) || {};
+                    const playlists = clonePlaylists(userData.playlists || []);
+                    const playlistsCount = playlists.length;
+                    const tracksCount = playlists.reduce(
+                        (sum, pl) =>
+                            sum +
+                            (Array.isArray(pl?.tracks) ? pl.tracks.length : 0),
+                        0,
+                    );
+                    const { topArtists, tracks } = getUserArtists(userData);
+                    const events = getUserEvents(user.uid);
+                    const deletedTracks = events.filter((e) =>
+                        [
+                            "track_removed",
+                            "playlist_deleted",
+                            "playlist_cleared",
+                            "playlist_purged_by_admin",
+                        ].includes(e.type),
+                    );
+
+                    return {
+                        ...user,
+                        userData,
+                        playlists,
+                        playlistsCount,
+                        tracksCount,
+                        artistsPreview: topArtists.slice(0, 6),
+                        tracks,
+                        isBlocked: !!user.isBlocked,
+                        blockReason: user.blockReason || "",
+                        deletedTracks,
+                    };
+                });
+            }
+
+            function sortUsers(users) {
+                const value = $("sortSelect").value;
+                const [field, dir] = value.split("-");
+                const arr = [...users];
+
+                arr.sort((a, b) => {
+                    let av = a[field];
+                    let bv = b[field];
+
+                    if (field === "createdAt" || field === "lastLoginAt") {
+                        av = toDateValue(av)?.getTime() || 0;
+                        bv = toDateValue(bv)?.getTime() || 0;
+                    }
+
+                    if (field === "displayName" || field === "email") {
+                        av = String(av || "").toLowerCase();
+                        bv = String(bv || "").toLowerCase();
+                    }
+
+                    if (
+                        field === "signInCount" ||
+                        field === "playlistsCount" ||
+                        field === "tracksCount"
+                    ) {
+                        av = Number(av || 0);
+                        bv = Number(bv || 0);
+                    }
+
+                    if (av < bv) return dir === "asc" ? -1 : 1;
+                    if (av > bv) return dir === "asc" ? 1 : -1;
+                    return 0;
+                });
+
+                return arr;
+            }
+
+            function filterUsers(users) {
+                const q = $("searchInput").value.trim().toLowerCase();
+                if (!q) return users;
+                return users.filter((u) => {
+                    const haystack = [
+                        u.displayName || "",
+                        u.email || "",
+                        u.providerId || "",
+                        providerLabel(u.providerId),
+                        u.uid || "",
+                        ...(u.artistsPreview || []),
+                        ...(u.playlists || []).map((pl) => pl?.name || ""),
+                    ];
+                    return haystack.some((v) =>
+                        String(v).toLowerCase().includes(q),
+                    );
+                });
+            }
+
+            function setLastRefresh() {
+                $("lastRefreshLabel").textContent = new Date().toLocaleString(
+                    "fr-FR",
+                    {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                    },
+                );
+            }
+
+            function destroyChart(name) {
+                if (chartRefs[name]) {
+                    chartRefs[name].destroy();
+                    chartRefs[name] = null;
+                }
+            }
+
+            function createChart(name, canvasId, config) {
+                destroyChart(name);
+                const ctx = $(canvasId);
+                if (!ctx) return;
+                chartRefs[name] = new Chart(ctx, config);
+            }
+
+            function getStatsBundle(users) {
+                const totalUsers = users.length;
+                const totalSignIns = users.reduce(
+                    (sum, u) => sum + Number(u.signInCount || 0),
+                    0,
+                );
+                const activeToday = users.filter((u) =>
+                    isToday(u.lastLoginAt),
+                ).length;
+                const adminCount = users.filter((u) =>
+                    adminIds.has(u.uid),
+                ).length;
+                const totalPlaylists = users.reduce(
+                    (sum, u) => sum + Number(u.playlistsCount || 0),
+                    0,
+                );
+                const totalTracks = users.reduce(
+                    (sum, u) => sum + Number(u.tracksCount || 0),
+                    0,
+                );
+                const blockedUsersCount = users.filter(
+                    (u) => u.isBlocked,
+                ).length;
+                const deletedTracksCount = allEvents.filter((e) =>
+                    [
+                        "track_removed",
+                        "playlist_deleted",
+                        "playlist_cleared",
+                        "playlist_purged_by_admin",
+                    ].includes(e.type),
+                ).length;
+
+                const artistMap = new Map();
+                const trackMap = new Map();
+                const providerMap = new Map();
+                const sourceMap = new Map();
+
+                users.forEach((u) => {
+                    providerMap.set(
+                        providerLabel(u.providerId),
+                        (providerMap.get(providerLabel(u.providerId)) || 0) + 1,
+                    );
+                    sourceMap.set(
+                        String(u.lastLoginSource || "site"),
+                        (sourceMap.get(String(u.lastLoginSource || "site")) ||
+                            0) + 1,
+                    );
+
+                    const details = getUserArtists(u.userData || {});
+                    details.artists.forEach((count, name) => {
+                        artistMap.set(name, (artistMap.get(name) || 0) + count);
+                    });
+
+                    details.tracks.forEach((track) => {
+                        const key = `${track.artist}__${track.title}`;
+                        const prev = trackMap.get(key) || {
+                            ...track,
+                            count: 0,
+                        };
+                        prev.count += 1;
+                        trackMap.set(key, prev);
+                    });
+                });
+
+                const topArtists = [...artistMap.entries()].sort(
+                    (a, b) => b[1] - a[1],
+                );
+                const topTracks = [...trackMap.values()].sort(
+                    (a, b) => b.count - a.count,
+                );
+                const providers = [...providerMap.entries()].sort(
+                    (a, b) => b[1] - a[1],
+                );
+                const sources = [...sourceMap.entries()].sort(
+                    (a, b) => b[1] - a[1],
+                );
+                const uniqueArtists = artistMap.size;
+                const avgTracksPerUser = totalUsers
+                    ? (totalTracks / totalUsers).toFixed(1)
+                    : "0";
+                const topProvider = providers[0]?.[0] || "—";
+                const avgSignIns = totalUsers
+                    ? (totalSignIns / totalUsers).toFixed(1)
+                    : "0";
+
+                return {
+                    totalUsers,
+                    totalSignIns,
+                    activeToday,
+                    adminCount,
+                    totalPlaylists,
+                    totalTracks,
+                    blockedUsersCount,
+                    deletedTracksCount,
+                    topArtists,
+                    topTracks,
+                    providers,
+                    sources,
+                    uniqueArtists,
+                    avgTracksPerUser,
+                    topProvider,
+                    avgSignIns,
+                };
+            }
+
+            function renderStats(users) {
+                const stats = getStatsBundle(users);
+
+                $("totalUsers").textContent = String(stats.totalUsers);
+                $("totalSignIns").textContent = String(stats.totalSignIns);
+                $("activeToday").textContent = String(stats.activeToday);
+                $("adminCount").textContent = String(stats.adminCount);
+                $("totalPlaylists").textContent = String(stats.totalPlaylists);
+                $("totalTracks").textContent = String(stats.totalTracks);
+                $("uniqueArtists").textContent = String(stats.uniqueArtists);
+                $("avgTracksPerUser").textContent = String(
+                    stats.avgTracksPerUser,
+                );
+                $("topProviderLabel").textContent = stats.topProvider;
+                $("avgSignInsLabel").textContent = stats.avgSignIns;
+                $("deletedTracksCount").textContent = String(
+                    stats.deletedTracksCount,
+                );
+                $("blockedUsersCount").textContent = String(
+                    stats.blockedUsersCount,
+                );
+
+                return stats;
+            }
+
+            function renderCharts(users) {
+                const stats = getStatsBundle(users);
+                const topSignInsUsers = [...users]
+                    .sort(
+                        (a, b) =>
+                            Number(b.signInCount || 0) -
+                            Number(a.signInCount || 0),
+                    )
+                    .slice(0, 8);
+
+                createChart("providersChart", "providersChart", {
+                    type: "doughnut",
+                    data: {
+                        labels: stats.providers.map(([name]) => name),
+                        datasets: [
+                            {
+                                data: stats.providers.map(([, count]) => count),
+                                backgroundColor: [
+                                    "#1db954",
+                                    "#3b82f6",
+                                    "#f59e0b",
+                                    "#8b5cf6",
+                                    "#22d3ee",
+                                    "#ff5d79",
+                                ],
+                                borderWidth: 0,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: "#e5e7eb" } },
+                        },
+                    },
+                });
+
+                createChart("signInsChart", "signInsChart", {
+                    type: "bar",
+                    data: {
+                        labels: topSignInsUsers.map((u) =>
+                            (u.displayName || u.email || "User").slice(0, 18),
+                        ),
+                        datasets: [
+                            {
+                                label: "Connexions",
+                                data: topSignInsUsers.map((u) =>
+                                    Number(u.signInCount || 0),
+                                ),
+                                backgroundColor: "#1db954",
+                                borderRadius: 10,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { display: false },
+                            },
+                            y: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { color: "rgba(255,255,255,.06)" },
+                            },
+                        },
+                    },
+                });
+
+                createChart("playlistsChart", "playlistsChart", {
+                    type: "bar",
+                    data: {
+                        labels: users
+                            .slice(0, 8)
+                            .map((u) =>
+                                (u.displayName || u.email || "User").slice(
+                                    0,
+                                    18,
+                                ),
+                            ),
+                        datasets: [
+                            {
+                                label: "Playlists",
+                                data: users
+                                    .slice(0, 8)
+                                    .map((u) => Number(u.playlistsCount || 0)),
+                                backgroundColor: "#3b82f6",
+                                borderRadius: 10,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { display: false },
+                            },
+                            y: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { color: "rgba(255,255,255,.06)" },
+                            },
+                        },
+                    },
+                });
+
+                createChart("artistsChart", "artistsChart", {
+                    type: "bar",
+                    data: {
+                        labels: stats.topArtists
+                            .slice(0, 8)
+                            .map(([name]) => name.slice(0, 18)),
+                        datasets: [
+                            {
+                                label: "Présence",
+                                data: stats.topArtists
+                                    .slice(0, 8)
+                                    .map(([, count]) => count),
+                                backgroundColor: "#8b5cf6",
+                                borderRadius: 10,
+                            },
+                        ],
+                    },
+                    options: {
+                        indexAxis: "y",
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { color: "rgba(255,255,255,.06)" },
+                            },
+                            y: {
+                                ticks: { color: "#a1a1aa" },
+                                grid: { display: false },
+                            },
+                        },
+                    },
+                });
+            }
+
+            function renderTable() {
+                const state = $("tableState");
+                const body = $("usersTableBody");
+                const wrap = $("tableWrap");
+
+                let users = enrichUsers();
+                users = filterUsers(users);
+                users = sortUsers(users);
+
+                if (!users.length) {
+                    body.innerHTML = "";
+                    wrap.classList.add("hidden");
+                    state.classList.remove("hidden");
+                    state.textContent =
+                        "Aucun utilisateur trouvé pour ce filtre.";
+                    return;
+                }
+
+                state.classList.add("hidden");
+                wrap.classList.remove("hidden");
+
+                body.innerHTML = users
+                    .map((u) => {
+                        const avatarContent = u.photoURL
+                            ? `<img src="${u.photoURL}" alt="" referrerpolicy="no-referrer" />`
+                            : initialsFrom(u.displayName, u.email);
+
+                        const statusTag = adminIds.has(u.uid)
+                            ? `<span class="tag red"><i class="fa-solid fa-user-shield"></i>Admin</span>`
+                            : u.isBlocked
+                              ? `<span class="tag amber"><i class="fa-solid fa-ban"></i>Bloqué</span>`
+                              : isToday(u.lastLoginAt)
+                                ? `<span class="tag green"><i class="fa-solid fa-circle"></i>Actif</span>`
+                                : `<span class="tag gray"><i class="fa-regular fa-clock"></i>Inactif</span>`;
+
+                        const artistsHtml = u.artistsPreview?.length
+                            ? `<div class="chips">${u.artistsPreview.map((a) => `<span class="chip">${escapeHtml(a)}</span>`).join("")}</div>`
+                            : `<span class="mono">Aucun artiste</span>`;
+
+                        return `
+          <tr>
+            <td>
+              <div class="user-cell">
+                <div class="avatar">${avatarContent}</div>
+                <div class="user-meta-main">
+                  <div class="name">${escapeHtml(u.displayName || "Utilisateur")}</div>
+                  <div class="email">${escapeHtml(u.email || "—")}</div>
+                  <div class="uid">${escapeHtml(u.uid || "—")}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="tag ${providerTagClass(u.providerId)}">${escapeHtml(providerLabel(u.providerId))}</span></td>
+            <td class="mono">${Number(u.signInCount || 0)}</td>
+            <td>${escapeHtml(formatDate(u.lastLoginAt))}</td>
+            <td>
+              <div><strong>${Number(u.playlistsCount || 0)}</strong> playlist(s)</div>
+              <div style="margin-top:5px;color:var(--muted);font-size:.82rem">${Number(u.tracksCount || 0)} titre(s)</div>
+            </td>
+            <td>${artistsHtml}</td>
+            <td>${statusTag}</td>
+            <td>
+              <div class="actions">
+                <button class="action-btn" data-action="detail" data-uid="${escapeHtml(u.uid)}"><i class="fa-solid fa-eye"></i>Détail</button>
+                ${
+                    u.isBlocked
+                        ? `<button class="action-btn unblock" data-action="unblock" data-uid="${escapeHtml(u.uid)}"><i class="fa-solid fa-lock-open"></i>Débloquer</button>`
+                        : `<button class="action-btn block" data-action="block" data-uid="${escapeHtml(u.uid)}"><i class="fa-solid fa-ban"></i>Bloquer</button>`
+                }
+                <button class="action-btn purge" data-action="purge" data-uid="${escapeHtml(u.uid)}"><i class="fa-solid fa-trash"></i>Purger</button>
+              </div>
+            </td>
+          </tr>
+        `;
+                    })
+                    .join("");
+
+                bindUserActionButtons();
+            }
+
+            function renderTopArtists(users) {
+                const stats = getStatsBundle(users);
+                $("topArtistsList").innerHTML = stats.topArtists.length
+                    ? stats.topArtists
+                          .slice(0, 8)
+                          .map(
+                              ([name, count], index) => `
+            <div class="list-item">
+              <div>
+                <h4>#${index + 1} ${escapeHtml(name)}</h4>
+                <p>Présence cumulée dans les playlists utilisateurs</p>
+              </div>
+              <div class="value">${count}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucun artiste trouvé.</div>`;
+            }
+
+            function renderTopTracks(users) {
+                const stats = getStatsBundle(users);
+                $("topTracksList").innerHTML = stats.topTracks.length
+                    ? stats.topTracks
+                          .slice(0, 8)
+                          .map(
+                              (item, index) => `
+            <div class="list-item">
+              <div>
+                <h4>#${index + 1} ${escapeHtml(item.title)}</h4>
+                <p>${escapeHtml(item.artist)} · vu dans plusieurs playlists</p>
+              </div>
+              <div class="value">${item.count}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucun titre trouvé.</div>`;
+            }
+
+            function renderSystem() {
+                const usersCount = allUsers.length;
+                const userDataCount = allUserData.length;
+                const adminsCount = adminIds.size;
+                const eventsCount = allEvents.length;
+                const now = new Date().toLocaleString("fr-FR", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                });
+
+                $("systemList").innerHTML = [
+                    {
+                        title: "Profils",
+                        desc: "Collection users synchronisée",
+                        value: `${usersCount} doc(s)`,
+                        tag: "green",
+                        icon: "fa-database",
+                    },
+                    {
+                        title: "Données utilisateur",
+                        desc: "Collection userData synchronisée",
+                        value: `${userDataCount} doc(s)`,
+                        tag: "blue",
+                        icon: "fa-folder-tree",
+                    },
+                    {
+                        title: "Admins",
+                        desc: "Accès au panneau",
+                        value: `${adminsCount} admin(s)`,
+                        tag: "red",
+                        icon: "fa-user-shield",
+                    },
+                    {
+                        title: "Journal",
+                        desc: "Événements stockés",
+                        value: `${eventsCount} événement(s)`,
+                        tag: "purple",
+                        icon: "fa-timeline",
+                    },
+                    {
+                        title: "Dernière sync",
+                        desc: "Heure locale du panneau",
+                        value: now,
+                        tag: "amber",
+                        icon: "fa-clock",
+                    },
+                ]
+                    .map(
+                        (item) => `
+        <div class="list-item">
+          <div>
+            <h4><i class="fa-solid ${item.icon}" style="margin-right:8px"></i>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.desc)}</p>
+          </div>
+          <div class="tag ${item.tag}">${escapeHtml(item.value)}</div>
+        </div>
+      `,
+                    )
+                    .join("");
+            }
+
+            function renderAdminsList() {
+                const usersMap = new Map(allUsers.map((u) => [u.uid, u]));
+                const rows = [...adminIds].map((uid) => {
+                    const user = usersMap.get(uid);
+                    return {
+                        uid,
+                        name: user?.displayName || "Admin",
+                        email: user?.email || "—",
+                        photoURL: user?.photoURL || "",
+                    };
+                });
+
+                $("adminsList").innerHTML = rows.length
+                    ? rows
+                          .map((admin) => {
+                              const avatar = admin.photoURL
+                                  ? `<img src="${admin.photoURL}" alt="" referrerpolicy="no-referrer" />`
+                                  : initialsFrom(admin.name, admin.email);
+                              return `
+              <div class="list-item">
+                <div style="display:flex;gap:12px;align-items:flex-start">
+                  <div class="avatar">${avatar}</div>
+                  <div>
+                    <h4>${escapeHtml(admin.name)}</h4>
+                    <p>${escapeHtml(admin.email)}<br /><span class="mono">${escapeHtml(admin.uid)}</span></p>
+                  </div>
+                </div>
+                <div class="tag red">Admin</div>
+              </div>
+            `;
+                          })
+                          .join("")
+                    : `<div class="empty-box">Aucun admin trouvé.</div>`;
+            }
+
+            function renderProviderStats() {
+                const stats = getStatsBundle(enrichUsers());
+                $("providersList").innerHTML = stats.providers.length
+                    ? stats.providers
+                          .map(
+                              ([name, count]) => `
+            <div class="list-item">
+              <div>
+                <h4>${escapeHtml(name)}</h4>
+                <p>Méthode de connexion</p>
+              </div>
+              <div class="value">${count}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucune donnée provider.</div>`;
+            }
+
+            function renderSourceStats() {
+                const stats = getStatsBundle(enrichUsers());
+                $("sourcesList").innerHTML = stats.sources.length
+                    ? stats.sources
+                          .map(
+                              ([name, count]) => `
+            <div class="list-item">
+              <div>
+                <h4>${escapeHtml(name)}</h4>
+                <p>Origine de la dernière connexion</p>
+              </div>
+              <div class="value">${count}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucune source détectée.</div>`;
+            }
+
+            function renderRecentLogins() {
+                const rows = [...allUsers]
+                    .sort(
+                        (a, b) =>
+                            (toDateValue(b.lastLoginAt)?.getTime() || 0) -
+                            (toDateValue(a.lastLoginAt)?.getTime() || 0),
+                    )
+                    .slice(0, 8);
+
+                $("recentLoginsList").innerHTML = rows.length
+                    ? rows
+                          .map(
+                              (u) => `
+            <div class="list-item">
+              <div>
+                <h4>${escapeHtml(u.displayName || "Utilisateur")}</h4>
+                <p>${escapeHtml(u.email || "—")}</p>
+              </div>
+              <div class="value">${escapeHtml(formatDate(u.lastLoginAt))}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucune activité récente.</div>`;
+            }
+
+            function renderDeletedTracks() {
+                const deleted = [...allEvents]
+                    .filter((e) =>
+                        [
+                            "track_removed",
+                            "playlist_deleted",
+                            "playlist_cleared",
+                            "playlist_purged_by_admin",
+                        ].includes(e.type),
+                    )
+                    .sort(
+                        (a, b) =>
+                            (toDateValue(b.createdAt)?.getTime() || 0) -
+                            (toDateValue(a.createdAt)?.getTime() || 0),
+                    )
+                    .slice(0, 12);
+
+                $("deletedTracksList").innerHTML = deleted.length
+                    ? deleted
+                          .map(
+                              (e) => `
+            <div class="deleted-track">
+              <div>
+                <h4>${escapeHtml(e.trackTitle || e.playlistName || e.type || "Événement")}</h4>
+                <p>
+                  ${escapeHtml(e.trackArtist || e.userEmail || "—")}<br />
+                  Utilisateur : ${escapeHtml(e.userDisplayName || e.userEmail || e.userId || "—")}<br />
+                  Type : ${escapeHtml(e.type || "—")}
+                </p>
+              </div>
+              <div class="tag amber">${escapeHtml(formatDate(e.createdAt))}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucune musique supprimée enregistrée.</div>`;
+            }
+
+            function renderEverything() {
+                const enriched = enrichUsers();
+                renderStats(enriched);
+                renderTable();
+                renderCharts(enriched);
+                renderTopArtists(enriched);
+                renderTopTracks(enriched);
+                renderSystem();
+                renderAdminsList();
+                renderProviderStats();
+                renderSourceStats();
+                renderRecentLogins();
+                renderDeletedTracks();
+            }
+
+            async function loadAdmins() {
+                const snap = await getDocs(collection(db, "admins"));
+                adminIds = new Set(snap.docs.map((d) => d.id));
+            }
+
+            async function loadUsers() {
+                const snap = await getDocs(collection(db, "users"));
+                allUsers = snap.docs.map((d) => {
+                    const data = d.data() || {};
+                    return {
+                        uid: d.id,
+                        email: data.email || "",
+                        displayName: data.displayName || "",
+                        photoURL: data.photoURL || "",
+                        providerId: data.providerId || "",
+                        signInCount: Number(data.signInCount || 0),
+                        lastLoginAt: data.lastLoginAt || null,
+                        createdAt: data.createdAt || null,
+                        lastLoginSource: data.lastLoginSource || "",
+                        isBlocked: !!data.isBlocked,
+                        blockReason: data.blockReason || "",
+                        blockedAt: data.blockedAt || null,
+                    };
+                });
+            }
+
+            async function loadUserData() {
+                const snap = await getDocs(collection(db, "userData"));
+                allUserData = snap.docs.map((d) => {
+                    const data = d.data() || {};
+                    return {
+                        uid: d.id,
+                        playlists: Array.isArray(data.playlists)
+                            ? data.playlists
+                            : [],
+                        likedIds: Array.isArray(data.likedIds)
+                            ? data.likedIds
+                            : [],
+                        updatedAt: data.updatedAt || null,
+                        email: data.email || "",
+                    };
+                });
+            }
+
+            async function loadUserEvents() {
+                try {
+                    const snap = await getDocs(
+                        query(
+                            collection(db, "userEvents"),
+                            orderBy("createdAt", "desc"),
+                            limit(300),
+                        ),
+                    );
+                    allEvents = snap.docs.map((d) => ({
+                        id: d.id,
+                        ...(d.data() || {}),
+                    }));
+                } catch (e) {
+                    allEvents = [];
+                }
+            }
+
+            async function ensureAdmin(user) {
+                const snap = await getDoc(doc(db, "admins", user.uid));
+                return snap.exists();
+            }
+
+            async function logAdminEvent(type, payload = {}) {
+                if (!currentAdmin) return;
+                await addDoc(collection(db, "userEvents"), {
+                    type,
+                    adminUid: currentAdmin.uid,
+                    adminEmail: currentAdmin.email || "",
+                    adminDisplayName: currentAdmin.displayName || "",
+                    createdAt: serverTimestamp(),
+                    ...payload,
+                });
+            }
+
+            async function setUserBlocked(uid, blocked) {
+                const user = allUsers.find((u) => u.uid === uid);
+                if (!user) return;
+                await updateDoc(doc(db, "users", uid), {
+                    isBlocked: blocked,
+                    blockReason: blocked ? "Blocage manuel admin" : "",
+                    blockedAt: blocked ? serverTimestamp() : null,
+                    updatedByAdminAt: serverTimestamp(),
+                });
+                await logAdminEvent(
+                    blocked ? "user_blocked" : "user_unblocked",
+                    {
+                        userId: uid,
+                        userEmail: user.email || "",
+                        userDisplayName: user.displayName || "",
+                    },
+                );
+                await refreshDashboard();
+            }
+
+            async function purgeUserData(uid) {
+                const user = enrichUsers().find((u) => u.uid === uid);
+                if (!user) return;
+                const deletedTracks = user.tracks || [];
+                const deletedPlaylists = user.playlists || [];
+
+                for (const track of deletedTracks) {
+                    await logAdminEvent("playlist_purged_by_admin", {
+                        userId: uid,
+                        userEmail: user.email || "",
+                        userDisplayName: user.displayName || "",
+                        trackTitle: track.title || "",
+                        trackArtist: track.artist || "",
+                        playlistName: track.playlist || "",
+                    });
+                }
+
+                if (!deletedTracks.length && deletedPlaylists.length) {
+                    for (const pl of deletedPlaylists) {
+                        await logAdminEvent("playlist_purged_by_admin", {
+                            userId: uid,
+                            userEmail: user.email || "",
+                            userDisplayName: user.displayName || "",
+                            playlistName: pl.name || "",
+                        });
+                    }
+                }
+
+                await setDoc(
+                    doc(db, "userData", uid),
+                    {
+                        uid,
+                        email: user.email || "",
+                        playlists: [],
+                        likedIds: [],
+                        updatedAt: serverTimestamp(),
+                    },
+                    { merge: true },
+                );
+
+                await logAdminEvent("user_data_purged", {
+                    userId: uid,
+                    userEmail: user.email || "",
+                    userDisplayName: user.displayName || "",
+                    removedTracksCount: deletedTracks.length,
+                    removedPlaylistsCount: deletedPlaylists.length,
+                });
+
+                await refreshDashboard();
+            }
+
+            function bindUserActionButtons() {
+                document
+                    .querySelectorAll("[data-action='detail']")
+                    .forEach((btn) => {
+                        btn.addEventListener("click", () =>
+                            openUserDetail(btn.dataset.uid),
+                        );
+                    });
+
+                document
+                    .querySelectorAll("[data-action='block']")
+                    .forEach((btn) => {
+                        btn.addEventListener("click", async () => {
+                            const uid = btn.dataset.uid;
+                            if (!confirm("Bloquer cet utilisateur ?")) return;
+                            await setUserBlocked(uid, true);
+                        });
+                    });
+
+                document
+                    .querySelectorAll("[data-action='unblock']")
+                    .forEach((btn) => {
+                        btn.addEventListener("click", async () => {
+                            const uid = btn.dataset.uid;
+                            if (!confirm("Débloquer cet utilisateur ?")) return;
+                            await setUserBlocked(uid, false);
+                        });
+                    });
+
+                document
+                    .querySelectorAll("[data-action='purge']")
+                    .forEach((btn) => {
+                        btn.addEventListener("click", async () => {
+                            const uid = btn.dataset.uid;
+                            if (
+                                !confirm(
+                                    "Purger les playlists et favoris de cet utilisateur ?",
+                                )
+                            )
+                                return;
+                            await purgeUserData(uid);
+                        });
+                    });
+            }
+
+            function openUserDetail(uid) {
+                const user = enrichUsers().find((u) => u.uid === uid);
+                if (!user) return;
+                currentDetailUser = user;
+
+                $("detailTitle").textContent =
+                    user.displayName || user.email || "Utilisateur";
+                $("detailSubtitle").textContent =
+                    `${user.email || "—"} · ${providerLabel(user.providerId)} · ${user.playlistsCount} playlist(s)`;
+
+                $("detailIdentity").innerHTML = [
+                    { label: "Nom", value: user.displayName || "—" },
+                    { label: "Email", value: user.email || "—" },
+                    { label: "UID", value: user.uid || "—" },
+                    {
+                        label: "Provider",
+                        value: providerLabel(user.providerId),
+                    },
+                    { label: "Inscrit le", value: formatDate(user.createdAt) },
+                    {
+                        label: "Dernière connexion",
+                        value: formatDate(user.lastLoginAt),
+                    },
+                ]
+                    .map(
+                        (item) => `
+        <div class="detail-item">
+          <div>
+            <strong>${escapeHtml(item.label)}</strong>
+            <p>${escapeHtml(item.value)}</p>
+          </div>
+        </div>
+      `,
+                    )
+                    .join("");
+
+                $("detailSummary").innerHTML = [
+                    {
+                        label: "Connexions",
+                        value: String(user.signInCount || 0),
+                        sub: "Nombre total d’authentifications",
+                    },
+                    {
+                        label: "Playlists",
+                        value: String(user.playlistsCount || 0),
+                        sub: "Collections créées par l’utilisateur",
+                    },
+                    {
+                        label: "Titres",
+                        value: String(user.tracksCount || 0),
+                        sub: "Titres actuellement dans ses playlists",
+                    },
+                    {
+                        label: "Statut",
+                        value: user.isBlocked ? "Bloqué" : "Actif",
+                        sub: user.blockReason || "Compte autorisé",
+                    },
+                ]
+                    .map(
+                        (item) => `
+        <div class="detail-item">
+          <div>
+            <strong>${escapeHtml(item.label)}</strong>
+            <p>${escapeHtml(item.sub)}</p>
+          </div>
+          <div class="tag ${item.label === "Statut" ? (user.isBlocked ? "amber" : "green") : "blue"}">${escapeHtml(item.value)}</div>
+        </div>
+      `,
+                    )
+                    .join("");
+
+                $("detailPlaylists").innerHTML = user.playlists.length
+                    ? user.playlists
+                          .map((pl) => {
+                              const tracks = Array.isArray(pl.tracks)
+                                  ? pl.tracks
+                                  : [];
+                              return `
+              <div class="detail-item">
+                <div style="min-width:0;flex:1">
+                  <strong>${escapeHtml(pl.name || "Playlist")}</strong>
+                  <p>${tracks.length} titre(s)</p>
+                  <div class="chips" style="margin-top:10px">
+                    ${
+                        tracks
+                            .slice(0, 20)
+                            .map(
+                                (t) =>
+                                    `<span class="chip">${escapeHtml((t.artist || t.channel || "Inconnu") + " — " + (t.title || "Titre"))}</span>`,
+                            )
+                            .join("") || `<span class="chip">Aucun titre</span>`
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+                          })
+                          .join("")
+                    : `<div class="empty-box">Aucune playlist enregistrée pour cet utilisateur.</div>`;
+
+                const deletedTracks = user.deletedTracks || [];
+                $("detailDeletedTracks").innerHTML = deletedTracks.length
+                    ? deletedTracks
+                          .map(
+                              (e) => `
+            <div class="deleted-track">
+              <div>
+                <h4>${escapeHtml(e.trackTitle || e.playlistName || e.type || "Événement")}</h4>
+                <p>
+                  ${escapeHtml(e.trackArtist || "—")}<br />
+                  Playlist : ${escapeHtml(e.playlistName || "—")}<br />
+                  Type : ${escapeHtml(e.type || "—")}
+                </p>
+              </div>
+              <div class="tag amber">${escapeHtml(formatDate(e.createdAt))}</div>
+            </div>
+          `,
+                          )
+                          .join("")
+                    : `<div class="empty-box">Aucune suppression enregistrée pour cet utilisateur.</div>`;
+
+                $("userDetailModal").classList.add("open");
+            }
+
+            function closeUserDetail() {
+                $("userDetailModal").classList.remove("open");
+                currentDetailUser = null;
+            }
+
+            async function refreshDashboard() {
+                $("tableWrap").classList.add("hidden");
+                $("rulesNotice").classList.add("hidden");
+                $("tableState").classList.remove("hidden");
+                $("tableState").textContent = "Actualisation du dashboard…";
+
+                try {
+                    await Promise.all([
+                        loadAdmins(),
+                        loadUsers(),
+                        loadUserData(),
+                        loadUserEvents(),
+                    ]);
+                    setLastRefresh();
+                    renderEverything();
+                } catch (e) {
+                    console.error("[Admin]", e);
+                    $("tableWrap").classList.add("hidden");
+                    $("tableState").classList.remove("hidden");
+                    $("tableState").textContent =
+                        "Impossible de charger les données.";
+                    $("rulesNotice").classList.remove("hidden");
+                }
+            }
+
+            $("refreshBtn").addEventListener("click", refreshDashboard);
+            $("refreshBtnTop").addEventListener("click", refreshDashboard);
+            $("searchInput").addEventListener("input", renderTable);
+            $("sortSelect").addEventListener("change", renderTable);
+            $("logoutBtn").addEventListener("click", async () => {
+                await signOut(auth);
+                window.location.href = "index.html";
+            });
+            $("closeDetailBtn").addEventListener("click", closeUserDetail);
+            $("userDetailModal").addEventListener("click", (e) => {
+                if (e.target === $("userDetailModal")) closeUserDetail();
+            });
+
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    window.location.href = "index.html";
+                    return;
+                }
+
+                currentAdmin = user;
+                $("logoutBtn").classList.remove("hidden");
+                $("currentAdminLabel").textContent =
+                    user.displayName || user.email || "Admin";
+                $("currentAdminName").textContent =
+                    user.displayName || user.email || "Admin";
+                $("currentAdminRole").textContent = "Super Admin";
+                $("currentAdminAvatar").innerHTML = user.photoURL
+                    ? `<img src="${user.photoURL}" alt="" referrerpolicy="no-referrer" />`
+                    : initialsFrom(user.displayName, user.email);
+
+                try {
+                    const allowed = await ensureAdmin(user);
+                    if (!allowed) {
+                        await signOut(auth);
+                        window.location.href = "index.html";
+                        return;
+                    }
+                    await refreshDashboard();
+                } catch (e) {
+                    console.error("[Admin Auth]", e);
+                    $("tableState").textContent =
+                        "Erreur de vérification des droits admin.";
+                    $("rulesNotice").classList.remove("hidden");
+                }
+            });
+        </script>
+    </body>
+</html>
